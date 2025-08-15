@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:github_mobile/features/search/presentation/bloc/search_profiles_cubit/search_profiles_cubit.dart';
 
 import '../../../../injection_container.dart';
+import '../../../gh_router/gh_router.dart';
 import '../../domain/entities/user_search_model/user_search_model.dart';
 import '../widgets/error_text.dart';
 import '../widgets/profile_list_item.dart';
@@ -165,7 +166,7 @@ class _ResultsView extends StatelessWidget {
                 avatarUrl: profile.avatarUrl,
                 type: profile.type,
                 onTap: () {
-                  // TODO
+                  GHRouter.pushAccountDetailsScreen(context, profile.username);
                 },
               );
             },
