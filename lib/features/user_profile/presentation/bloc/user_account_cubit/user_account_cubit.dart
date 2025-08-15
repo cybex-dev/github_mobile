@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:github_mobile/features/liked_users/domain/usecases/check_liked_user_usecase.dart';
 
 import '../../../../../core/domain/usecases/failures.dart';
 import '../../../../../injection_container.dart';
@@ -21,6 +22,7 @@ class UserAccountCubit extends Cubit<UserAccountState> {
     final userOrFailure = await usecase(
       GetUserParams(username: _username),
     );
+
     userOrFailure.fold(
       (failure) => emit(UserAccountState.error(failure)),
       (ghProfile) => emit(UserAccountState.loaded(ghProfile)),

@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:github_mobile/features/user_profile/presentation/bloc/user_account_repos_cubit/user_repos_cubit.dart';
 import 'package:github_mobile/features/user_profile/presentation/widgets/repo_details_tile.dart';
 
+import '../../../gh_router/gh_router.dart';
+import '../../../liked_users/presentation/cubit/liked_users_cubit.dart';
 import '../../domain/entities/gh_profile/gh_profile.dart';
 import '../../domain/entities/gh_repo/gh_repo.dart';
 import '../bloc/user_account_cubit/user_account_cubit.dart';
@@ -46,11 +48,13 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               actions: [
+                _HeartIcon(profile: profile),
                 IconButton(
                   icon: const Icon(Icons.refresh),
                   onPressed: () {
                     context.read<UserAccountCubit>().fetchData();
                     context.read<UserReposCubit>().fetchData();
+                    context.read<LikedUsersCubit>().fetchData();
                   },
                 ),
               ],
@@ -65,6 +69,57 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}
+
+class _HeartIcon extends StatelessWidget {
+  final GHProfile profile;
+
+  const _HeartIcon({super.key, required this.profile});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<LikedUsersCubit, LikedUsersState>(
+      builder: (context, state) {
+        final liked = state.maybeWhen(
+          loaded: (users) => users.any((user) => user.username == profile.username),
+          orElse: () => false,
+        );
+        return state.maybeWhen(
+          loaded: (users) {
+            return IconButton(
+              icon: liked ? const Icon(Icons.favorite, color: Colors.red) : const Icon(Icons.favorite_border),
+              onPressed: () {
+                final name = profile.username;
+                final cubit = context.read<LikedUsersCubit>();
+                if (liked) {
+                  cubit.unlikeUser(
+                    username: profile.username,
+                    onSuccess: () {
+                      showScaffoldMessage(context, "Unliked $name successfully");
+                    },
+                  );
+                } else {
+                  cubit.likeUser(
+                    profile: profile,
+                    onSuccess: () {
+                      showScaffoldMessage(context, "Liked $name successfully");
+                    },
+                  );
+                }
+              },
+            );
+          },
+          orElse: () => SizedBox.shrink(),
+        );
+      },
+    );
+  }
+
+  void showScaffoldMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
 }
 
 class _PageContent extends StatefulWidget {

@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:github_mobile/features/liked_users/domain/usecases/get_liked_users_usecase.dart';
 import 'package:github_mobile/features/search/domain/entities/user_search_model/user_search_model.dart';
 
 import '../../../../../core/domain/usecases/failures.dart';
@@ -14,9 +15,9 @@ class SearchProfilesCubit extends Cubit<SearchProfilesState> {
   final pageCount = 10;
 
   SearchProfilesCubit()
-      : super(
-    const SearchProfilesState.withResults(query: "", profiles: [], totalCount: 0),
-  );
+    : super(
+        const SearchProfilesState.withResults(query: "", profiles: [], totalCount: 0),
+      );
 
   //MARK: - Event handlers
   void search(String query) async {
@@ -26,12 +27,6 @@ class SearchProfilesCubit extends Cubit<SearchProfilesState> {
     );
     if (isSearching) {
       // If already searching, do not initiate another search
-      return;
-    }
-
-    // If the query is empty, emit an empty results state
-    if (query.isEmpty) {
-      emit(SearchProfilesState.withResults(query: query, profiles: [], totalCount: 0));
       return;
     }
 
@@ -50,8 +45,8 @@ class SearchProfilesCubit extends Cubit<SearchProfilesState> {
     final result = await usecase(SearchParams(query: query, perPage: pageCount));
 
     result.fold(
-          (failure) => emit(SearchProfilesState.withError(failure: failure)),
-          (model) => emit(SearchProfilesState.withResults(query: query, profiles: model.items, totalCount: model.totalCount)),
+      (failure) => emit(SearchProfilesState.withError(failure: failure)),
+      (model) => emit(SearchProfilesState.withResults(query: query, profiles: model.items, totalCount: model.totalCount)),
     );
   }
 
@@ -94,12 +89,16 @@ class SearchProfilesCubit extends Cubit<SearchProfilesState> {
     final usecase = sl<SearchUseCase>();
     usecase(SearchParams(query: currentQuery, perPage: pageCount, page: nextPage)).then((result) {
       result.fold(
-            (failure) => emit(SearchProfilesState.withError(failure: failure)),
-            (model) {
+        (failure) => emit(SearchProfilesState.withError(failure: failure)),
+        (model) {
           final newProfiles = [...?currentResults, ...model.items];
           emit(SearchProfilesState.withResults(query: currentQuery, profiles: newProfiles, totalCount: model.totalCount));
         },
       );
     });
+  }
+
+  void clear() {
+    emit(const SearchProfilesState.withResults(query: "", profiles: [], totalCount: 0));
   }
 }

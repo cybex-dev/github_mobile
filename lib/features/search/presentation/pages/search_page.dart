@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:github_mobile/features/liked_users/presentation/cubit/liked_users_cubit.dart';
 import 'package:github_mobile/features/search/presentation/bloc/search_profiles_cubit/search_profiles_cubit.dart';
 
 import '../../../../injection_container.dart';
@@ -28,13 +29,20 @@ class _Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textEditingController = TextEditingController();
     return BlocBuilder<SearchProfilesCubit, SearchProfilesState>(
       builder: (context, state) {
         return Column(
           children: [
             _SearchField(
+              controller: textEditingController,
               onSearch: (e) => _onSearch(context, e),
+              onClear: () {
+                textEditingController.clear();
+                context.read<SearchProfilesCubit>().clear();
+              },
             ),
+            _LikedUsers(),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -65,7 +73,13 @@ class _Page extends StatelessWidget {
                     );
                   },
                   withError: (failure) {
-                    return Center(child: ErrorText(failure: failure));
+                    return Column(
+                      children: [
+                        Icon(Icons.error, color: Colors.red, size: 48),
+                        const SizedBox(height: 16),
+                        ErrorText(failure: failure),
+                      ],
+                    );
                   },
                 ),
               ),
@@ -82,12 +96,48 @@ class _Page extends StatelessWidget {
   }
 }
 
+class _LikedUsers extends StatelessWidget {
+  const _LikedUsers({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<LikedUsersCubit, LikedUsersState>(
+      builder: (context, state) {
+        final users = state.maybeWhen(loaded: (users) => users, orElse: () => []);
+        if (users.isEmpty) {
+          return SizedBox.shrink();
+        }
+
+        return ListView.builder(
+          shrinkWrap: true,
+          itemCount: users.length,
+          itemBuilder: (context, index) {
+            final user = users[index];
+            return ProfileListItem(
+              username: user.username,
+              avatarUrl: user.avatarUrl,
+              type: user.type,
+              onTap: () {
+                GHRouter.pushAccountDetailsScreen(context, user.username);
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
 class _SearchField extends StatelessWidget {
   final Function(String) onSearch;
+  final Function() onClear;
+  final TextEditingController controller;
 
   const _SearchField({
     super.key,
     required this.onSearch,
+    required this.onClear,
+    required this.controller,
   });
 
   @override
@@ -95,8 +145,16 @@ class _SearchField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: TextField(
+        controller: controller,
         onSubmitted: onSearch,
-        decoration: InputDecoration(labelText: 'Search GitHub Profiles', border: OutlineInputBorder()),
+        decoration: InputDecoration(
+          labelText: 'Search GitHub Profiles',
+          border: OutlineInputBorder(),
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.clear),
+            onPressed: onClear,
+          ),
+        ),
       ),
     );
   }
@@ -123,30 +181,22 @@ class _ResultsView extends StatelessWidget {
     final list = profiles ?? [];
     final hasMore = list.length < totalCount;
 
-    if (list.isEmpty) {
-      return Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          if (searching) Text('Searching...') else Text('Start typing to search.'),
-        ],
-      );
-    }
-
     return Column(
       children: [
         if (searching && !loadingMore) const CircularProgressIndicator(),
-        Text(
-          "Showing ${profiles?.length ?? 0} of ${totalCount.toString()} profiles",
-          style: Theme.of(context).textTheme.bodyMedium,
-          textAlign: TextAlign.center,
-        ),
+        if (list.isNotEmpty)
+          Text(
+            "Showing ${profiles?.length ?? 0} of ${totalCount.toString()} profiles",
+            style: Theme.of(context).textTheme.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
         Expanded(
           child: ListView.builder(
             shrinkWrap: true,
             itemCount: list.length + (hasMore || loadingMore ? 1 : 0),
             itemBuilder: (context, index) {
               if (index == list.length) {
-                if(loadingMore) {
+                if (loadingMore) {
                   return const Padding(
                     padding: EdgeInsets.all(8.0),
                     child: Center(child: CircularProgressIndicator()),
