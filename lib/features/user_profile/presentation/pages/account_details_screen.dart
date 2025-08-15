@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:github_mobile/core/utils/datetime_utils/datetime_utils.dart';
-import 'package:github_mobile/core/widgets/cached_avatar_image.dart';
-import 'package:github_mobile/features/user_profile/presentation/bloc/user_account_cubit/user_account_cubit.dart';
+import 'package:github_mobile/features/user_profile/presentation/bloc/user_account_repos_cubit/user_repos_cubit.dart';
+import 'package:github_mobile/features/user_profile/presentation/widgets/repo_details_tile.dart';
 
 import '../../domain/entities/gh_profile/gh_profile.dart';
+import '../../domain/entities/gh_repo/gh_repo.dart';
+import '../bloc/user_account_cubit/user_account_cubit.dart';
+import '../widgets/profile_details_card.dart';
 
 class AccountDetailsScreen extends StatelessWidget {
   const AccountDetailsScreen({super.key});
@@ -19,7 +21,9 @@ class AccountDetailsScreen extends StatelessWidget {
           return state.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (failure) => Center(child: Text('Error: ${failure.message}')),
-            loaded: (profile) => _ProfileDetailsCard(profile: profile),
+            loaded: (profile) => _PageContent(
+              profile: profile,
+            ),
           );
         },
       ),
@@ -46,6 +50,7 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
                   icon: const Icon(Icons.refresh),
                   onPressed: () {
                     context.read<UserAccountCubit>().fetchData();
+                    context.read<UserReposCubit>().fetchData();
                   },
                 ),
               ],
@@ -62,53 +67,108 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
 
-class _ProfileDetailsCard extends StatelessWidget {
+class _PageContent extends StatefulWidget {
   final GHProfile profile;
 
-  const _ProfileDetailsCard({super.key, required this.profile});
+  const _PageContent({super.key, required this.profile});
+
+  @override
+  State<_PageContent> createState() => _PageContentState();
+}
+
+class _PageContentState extends State<_PageContent> {
+  // final ScrollController _scrollController = ScrollController();
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      // controller: _scrollController,
+      child: ListBody(
+        children: [
+          ProfileDetailsCard(profile: widget.profile),
+          const SizedBox(height: 16),
+          _RepoContent(),
+        ],
+      ),
+    );
+  }
+}
+
+class _RepoContent extends StatelessWidget {
+  const _RepoContent({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: CachedAvatarImage(
-                avatarUrl: profile.avatarUrl ?? "",
-              ),
-              title: Text(
-                profile.name ?? "No name",
-                overflow: TextOverflow.ellipsis,
-              ),
-              subtitle: Text(
-                'Created: ${DateTimeUtils.formatDateOnly(profile.createdAt)}',
-              ),
-              trailing: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text('Public Repos: ${profile.publicRepos}'),
-                  Text('Public Gists: ${profile.publicGists}'),
-                  Text('Followers: ${profile.followers}'),
-                  Text('Following: ${profile.following}'),
-                ],
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              width: double.infinity,
-              child: Text(
-                (profile.bio?.isNotEmpty ?? false) ? profile.bio! : 'No bio available',
-                style: const TextStyle(fontSize: 16),
-                textAlign: TextAlign.start,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return BlocBuilder<UserReposCubit, UserReposState>(
+      builder: (context, state) {
+        return state.when(
+          error: (failure) => Center(child: Text('Error: ${failure.message}')),
+          loading: (repos, loadingMore) {
+            return _RepoListView(
+              list: repos,
+              loadingMore: true,
+            );
+          },
+          loaded: (repos, hasMore) => _RepoListView(
+            list: repos,
+            hasMore: hasMore,
+          ),
+        );
+      },
     );
+  }
+}
+
+class _RepoListView extends StatelessWidget {
+  final List<GHRepo> list;
+  final bool hasMore;
+  final bool loadingMore;
+
+  const _RepoListView({super.key, required this.list, this.hasMore = false, this.loadingMore = false});
+
+  @override
+  Widget build(BuildContext context) {
+    if (list.isEmpty) {
+      return const Center(child: Text('No repositories.'));
+    }
+
+    return Column(
+      children: [
+        Text("Showing ${list.length} repositories", style: Theme.of(context).textTheme.bodyMedium),
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: list.length + (hasMore || loadingMore ? 1 : 0),
+          itemBuilder: (context, index) {
+            if (index == list.length) {
+              if (loadingMore) {
+                return const Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              }
+              return Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: ElevatedButton(
+                  onPressed: () {
+                    context.read<UserReposCubit>().fetchData();
+                  },
+                  child: const Text('Load More'),
+                ),
+              );
+            }
+            final repo = list[index];
+            return RepoDetailsTile(repo: repo);
+          },
+          separatorBuilder: (BuildContext context, int index) {
+            return const Divider(
+              thickness: 0.5,
+              height: 1,
+              color: Colors.black,
+            );
+          },
+        ),
+      ],
+    );
+    ;
   }
 }

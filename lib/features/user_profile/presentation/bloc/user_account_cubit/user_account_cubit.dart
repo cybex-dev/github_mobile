@@ -16,6 +16,7 @@ class UserAccountCubit extends Cubit<UserAccountState> {
   UserAccountCubit(String username) : _username = username, super(const UserAccountState.loading());
 
   void fetchData() async {
+    emit(const UserAccountState.loading());
     final usecase = sl<GetUserUseCase>();
     final userOrFailure = await usecase(
       GetUserParams(username: _username),
