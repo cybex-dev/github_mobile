@@ -8,6 +8,7 @@ import 'features/search/domain/usecases/search_usecase.dart';
 import 'features/user_profile/data/datasources/user_remote_datasource.dart';
 import 'features/user_profile/data/repositories/user_repository_impl.dart';
 import 'features/user_profile/domain/repositories/user_repository.dart';
+import 'features/user_profile/domain/usecases/get_repos_usecase.dart';
 import 'features/user_profile/domain/usecases/get_user_usecase.dart';
 
 final sl = GetIt.instance;
@@ -34,6 +35,7 @@ Future<void> init() async {
   sl.registerLazySingleton<UserRepository>(() => UserRepositoryImpl());
 
   /// Use Cases
+  sl.registerLazySingleton(() => GetReposUseCase());
   sl.registerLazySingleton(() => GetUserUseCase());
 
 }
