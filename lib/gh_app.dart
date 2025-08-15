@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'core/const/const.dart';
 import 'features/home/presentation/pages/home_page.dart';
 
 class GHApp extends StatelessWidget {
@@ -8,7 +9,7 @@ class GHApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'GitHub App',
+      title: appName,
       theme: ThemeData(
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,
