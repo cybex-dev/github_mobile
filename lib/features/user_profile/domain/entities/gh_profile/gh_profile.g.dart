@@ -8,10 +8,10 @@ part of 'gh_profile.dart';
 
 _GHProfile _$GHProfileFromJson(Map<String, dynamic> json) => _GHProfile(
   username: json['login'] as String,
-  avatarUrl: json['avatar_url'] as String,
+  avatarUrl: json['avatar_url'] as String?,
   type: $enumDecode(_$ProfileTypeEnumMap, json['type']),
-  name: json['name'] as String,
-  bio: json['bio'] as String,
+  name: json['name'] as String?,
+  bio: json['bio'] as String?,
   followers: (json['followers'] as num).toInt(),
   following: (json['following'] as num).toInt(),
   publicGists: (json['public_gists'] as num).toInt(),

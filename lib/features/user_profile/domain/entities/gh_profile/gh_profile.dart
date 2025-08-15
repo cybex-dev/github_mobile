@@ -11,10 +11,10 @@ sealed class GHProfile with _$GHProfile {
 
   factory GHProfile({
     @JsonKey(name: 'login') required String username,
-    @JsonKey(name: 'avatar_url') required String avatarUrl,
+    @JsonKey(name: 'avatar_url') String? avatarUrl,
     @JsonKey(name: 'type') required ProfileType type,
-    @JsonKey(name: 'name') required String name,
-    @JsonKey(name: 'bio') required String bio,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'bio') String? bio,
     @JsonKey(name: 'followers') required int followers,
     @JsonKey(name: 'following') required int following,
     @JsonKey(name: 'public_gists') required int publicGists,
