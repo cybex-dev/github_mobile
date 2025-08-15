@@ -4,6 +4,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 enum ProfileType {
   @JsonValue('User')
   user,
-  @JsonValue('Organisation')
-  organisation,
+  @JsonValue('Organization')
+  organization,
 }

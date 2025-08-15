@@ -17,7 +17,10 @@ class SearchPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('GitHub Mobile')),
-      body: BlocProvider.value(value: sl<SearchProfilesCubit>(), child: _Page()),
+      body: BlocProvider.value(
+        value: sl<SearchProfilesCubit>(),
+        child: _Page(),
+      ),
     );
   }
 }
@@ -31,21 +34,37 @@ class _Page extends StatelessWidget {
       builder: (context, state) {
         return Column(
           children: [
-            _SearchField(onSearch: (e) => _onSearch(context, e)),
+            _SearchField(
+              onSearch: (e) => _onSearch(context, e),
+            ),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: state.when(
-                  searching: (profiles) {
+                  searching: (_, profiles, totalCount, loadingMore) {
                     final list = profiles ?? [];
                     if (list.isEmpty) {
                       return const Center(child: Text('Start typing to search for profiles...'));
                     } else {
-                      return _ResultsView(searching: true, profiles: profiles);
+                      return _ResultsView(
+                        searching: true,
+                        loadingMore: loadingMore,
+                        profiles: profiles,
+                        totalCount: totalCount!,
+                        onLoadMore: () {
+                          context.read<SearchProfilesCubit>().loadMore();
+                        },
+                      );
                     }
                   },
-                  withResults: (profiles) {
-                    return _ResultsView(profiles: profiles);
+                  withResults: (_, profiles, totalCount) {
+                    return _ResultsView(
+                      profiles: profiles,
+                      totalCount: totalCount,
+                      onLoadMore: () {
+                        context.read<SearchProfilesCubit>().loadMore();
+                      },
+                    );
                   },
                   withError: (failure) {
                     return Center(child: ErrorText(failure: failure));
@@ -68,7 +87,10 @@ class _Page extends StatelessWidget {
 class _SearchField extends StatelessWidget {
   final Function(String) onSearch;
 
-  const _SearchField({super.key, required this.onSearch});
+  const _SearchField({
+    super.key,
+    required this.onSearch,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -84,13 +106,24 @@ class _SearchField extends StatelessWidget {
 
 class _ResultsView extends StatelessWidget {
   final bool searching;
+  final bool loadingMore;
   final List<GitHubProfile>? profiles;
+  final int totalCount;
+  final VoidCallback onLoadMore;
 
-  const _ResultsView({super.key, this.searching = false, this.profiles});
+  const _ResultsView({
+    super.key,
+    this.searching = false,
+    this.loadingMore = false,
+    this.profiles = const [],
+    this.totalCount = 0,
+    required this.onLoadMore,
+  });
 
   @override
   Widget build(BuildContext context) {
     final list = profiles ?? [];
+    final hasMore = list.length < totalCount;
 
     if (list.isEmpty) {
       return Column(
@@ -103,13 +136,33 @@ class _ResultsView extends StatelessWidget {
 
     return Column(
       children: [
-        if (searching) const CircularProgressIndicator(),
+        if (searching && !loadingMore) const CircularProgressIndicator(),
+        Text(
+          "Showing ${profiles?.length ?? 0} of ${totalCount.toString()} profiles",
+          style: Theme.of(context).textTheme.bodyMedium,
+          textAlign: TextAlign.center,
+        ),
         Expanded(
           child: ListView.builder(
             shrinkWrap: true,
-            itemCount: profiles?.length ?? 0,
+            itemCount: list.length + (hasMore || loadingMore ? 1 : 0),
             itemBuilder: (context, index) {
-              final profile = profiles![index];
+              if (index == list.length) {
+                if(loadingMore) {
+                  return const Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: ElevatedButton(
+                    onPressed: onLoadMore,
+                    child: const Text('Load More'),
+                  ),
+                );
+              }
+              final profile = list[index];
               return ProfileListItem(
                 username: profile.username,
                 avatarUrl: profile.avatarUrl,

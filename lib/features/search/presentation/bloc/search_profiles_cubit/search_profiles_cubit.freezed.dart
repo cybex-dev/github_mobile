@@ -125,11 +125,11 @@ return withError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<GitHubProfile>? profiles)?  searching,TResult Function( List<GitHubProfile> profiles)?  withResults,TResult Function( Failure failure)?  withError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query,  List<GitHubProfile>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult Function( String query,  List<GitHubProfile> profiles,  int totalCount)?  withResults,TResult Function( Failure failure)?  withError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Searching() when searching != null:
-return searching(_that.profiles);case _WithResults() when withResults != null:
-return withResults(_that.profiles);case _WithError() when withError != null:
+return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
+return withResults(_that.query,_that.profiles,_that.totalCount);case _WithError() when withError != null:
 return withError(_that.failure);case _:
   return orElse();
 
@@ -148,11 +148,11 @@ return withError(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<GitHubProfile>? profiles)  searching,required TResult Function( List<GitHubProfile> profiles)  withResults,required TResult Function( Failure failure)  withError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query,  List<GitHubProfile>? profiles,  int? totalCount,  bool loadingMore)  searching,required TResult Function( String query,  List<GitHubProfile> profiles,  int totalCount)  withResults,required TResult Function( Failure failure)  withError,}) {final _that = this;
 switch (_that) {
 case _Searching():
-return searching(_that.profiles);case _WithResults():
-return withResults(_that.profiles);case _WithError():
+return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults():
+return withResults(_that.query,_that.profiles,_that.totalCount);case _WithError():
 return withError(_that.failure);case _:
   throw StateError('Unexpected subclass');
 
@@ -170,11 +170,11 @@ return withError(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<GitHubProfile>? profiles)?  searching,TResult? Function( List<GitHubProfile> profiles)?  withResults,TResult? Function( Failure failure)?  withError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query,  List<GitHubProfile>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult? Function( String query,  List<GitHubProfile> profiles,  int totalCount)?  withResults,TResult? Function( Failure failure)?  withError,}) {final _that = this;
 switch (_that) {
 case _Searching() when searching != null:
-return searching(_that.profiles);case _WithResults() when withResults != null:
-return withResults(_that.profiles);case _WithError() when withError != null:
+return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
+return withResults(_that.query,_that.profiles,_that.totalCount);case _WithError() when withError != null:
 return withError(_that.failure);case _:
   return null;
 
@@ -187,9 +187,10 @@ return withError(_that.failure);case _:
 
 
 class _Searching implements SearchProfilesState {
-  const _Searching({final  List<GitHubProfile>? profiles}): _profiles = profiles;
+  const _Searching({required this.query, final  List<GitHubProfile>? profiles, this.totalCount, required this.loadingMore}): _profiles = profiles;
   
 
+ final  String query;
  final  List<GitHubProfile>? _profiles;
  List<GitHubProfile>? get profiles {
   final value = _profiles;
@@ -199,6 +200,8 @@ class _Searching implements SearchProfilesState {
   return EqualUnmodifiableListView(value);
 }
 
+ final  int? totalCount;
+ final  bool loadingMore;
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
@@ -210,16 +213,16 @@ _$SearchingCopyWith<_Searching> get copyWith => __$SearchingCopyWithImpl<_Search
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&const DeepCollectionEquality().equals(other._profiles, _profiles));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._profiles, _profiles)&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_profiles));
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_profiles),totalCount,loadingMore);
 
 @override
 String toString() {
-  return 'SearchProfilesState.searching(profiles: $profiles)';
+  return 'SearchProfilesState.searching(query: $query, profiles: $profiles, totalCount: $totalCount, loadingMore: $loadingMore)';
 }
 
 
@@ -230,7 +233,7 @@ abstract mixin class _$SearchingCopyWith<$Res> implements $SearchProfilesStateCo
   factory _$SearchingCopyWith(_Searching value, $Res Function(_Searching) _then) = __$SearchingCopyWithImpl;
 @useResult
 $Res call({
- List<GitHubProfile>? profiles
+ String query, List<GitHubProfile>? profiles, int? totalCount, bool loadingMore
 });
 
 
@@ -247,10 +250,13 @@ class __$SearchingCopyWithImpl<$Res>
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? profiles = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? profiles = freezed,Object? totalCount = freezed,Object? loadingMore = null,}) {
   return _then(_Searching(
-profiles: freezed == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
-as List<GitHubProfile>?,
+query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,profiles: freezed == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
+as List<GitHubProfile>?,totalCount: freezed == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
+as int?,loadingMore: null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -261,9 +267,10 @@ as List<GitHubProfile>?,
 
 
 class _WithResults implements SearchProfilesState {
-  const _WithResults({required final  List<GitHubProfile> profiles}): _profiles = profiles;
+  const _WithResults({required this.query, required final  List<GitHubProfile> profiles, required this.totalCount}): _profiles = profiles;
   
 
+ final  String query;
  final  List<GitHubProfile> _profiles;
  List<GitHubProfile> get profiles {
   if (_profiles is EqualUnmodifiableListView) return _profiles;
@@ -271,6 +278,7 @@ class _WithResults implements SearchProfilesState {
   return EqualUnmodifiableListView(_profiles);
 }
 
+ final  int totalCount;
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
@@ -282,16 +290,16 @@ _$WithResultsCopyWith<_WithResults> get copyWith => __$WithResultsCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WithResults&&const DeepCollectionEquality().equals(other._profiles, _profiles));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WithResults&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._profiles, _profiles)&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_profiles));
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_profiles),totalCount);
 
 @override
 String toString() {
-  return 'SearchProfilesState.withResults(profiles: $profiles)';
+  return 'SearchProfilesState.withResults(query: $query, profiles: $profiles, totalCount: $totalCount)';
 }
 
 
@@ -302,7 +310,7 @@ abstract mixin class _$WithResultsCopyWith<$Res> implements $SearchProfilesState
   factory _$WithResultsCopyWith(_WithResults value, $Res Function(_WithResults) _then) = __$WithResultsCopyWithImpl;
 @useResult
 $Res call({
- List<GitHubProfile> profiles
+ String query, List<GitHubProfile> profiles, int totalCount
 });
 
 
@@ -319,10 +327,12 @@ class __$WithResultsCopyWithImpl<$Res>
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? profiles = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? profiles = null,Object? totalCount = null,}) {
   return _then(_WithResults(
-profiles: null == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
-as List<GitHubProfile>,
+query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,profiles: null == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
+as List<GitHubProfile>,totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

@@ -22,5 +22,5 @@ Map<String, dynamic> _$GitHubProfileToJson(_GitHubProfile instance) =>
 
 const _$ProfileTypeEnumMap = {
   ProfileType.user: 'User',
-  ProfileType.organisation: 'Organisation',
+  ProfileType.organization: 'Organization',
 };
