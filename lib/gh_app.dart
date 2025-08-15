@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/const/const.dart';
-import 'features/home/presentation/pages/home_page.dart';
+import 'features/search/presentation/pages/search_page.dart';
 
 class GHApp extends StatelessWidget {
   const GHApp({super.key});
@@ -14,7 +14,7 @@ class GHApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: HomePage(),
+      home: SearchPage(),
     );
   }
 }
