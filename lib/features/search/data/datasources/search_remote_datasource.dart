@@ -21,11 +21,9 @@ class SearchRemoteDataSource {
 
     if (response.statusCode == 200) {
 
-      //Fetch Job Source data
       final jsonBody = jsonDecode(response.body);
       final userSearchModel = UserSearchModelResponse.fromJson(jsonBody);
 
-      //Return Job Source
       return GHResponse.withBody(userSearchModel);
     } else {
       throw ServerException(

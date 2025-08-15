@@ -33,6 +33,13 @@ class SearchUseCase implements UseCase<UserSearchModelResponse, SearchParams> {
       return const Left(GeneralFailure(message: 'Search query is too long'));
     }
 
+    if (params.page != null && params.page! < 1) {
+      return const Left(GeneralFailure(message: 'Page number must be greater than 0'));
+    }
+    if (params.perPage != null && (params.perPage! < 1 || params.perPage! > 100)) {
+      return const Left(GeneralFailure(message: 'Per page must be between 1 and 100'));
+    }
+
     final repo = sl<SearchRepository>();
     return repo.searchProfiles(query: params.query, page: params.page, perPage: params.perPage);
   }
