@@ -1,12 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:github_mobile/core/const/svgs.dart';
 import 'package:github_mobile/features/search/presentation/bloc/search_profiles_cubit/search_profiles_cubit.dart';
 
 import '../../../../injection_container.dart';
-import '../../domain/entities/github_profile.dart';
+import '../../domain/entities/user_search_model/user_search_model.dart';
 import '../widgets/error_text.dart';
 import '../widgets/profile_list_item.dart';
 
@@ -107,7 +104,7 @@ class _SearchField extends StatelessWidget {
 class _ResultsView extends StatelessWidget {
   final bool searching;
   final bool loadingMore;
-  final List<GitHubProfile>? profiles;
+  final List<UserSearchModel>? profiles;
   final int totalCount;
   final VoidCallback onLoadMore;
 

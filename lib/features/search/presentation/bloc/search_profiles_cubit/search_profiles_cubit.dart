@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:github_mobile/features/search/domain/entities/github_profile.dart';
+import 'package:github_mobile/features/search/domain/entities/user_search_model/user_search_model.dart';
 
 import '../../../../../core/domain/usecases/failures.dart';
 import '../../../../../injection_container.dart';
@@ -38,7 +38,7 @@ class SearchProfilesCubit extends Cubit<SearchProfilesState> {
     // If we have previous search results, we keep then while searching
     final currentResults = state.maybeWhen(
       withResults: (_, profiles, __) => profiles,
-      orElse: () => <GitHubProfile>[],
+      orElse: () => <UserSearchModel>[],
     );
     final currentTotal = state.maybeWhen(
       withResults: (_, __, total) => total,
@@ -74,7 +74,7 @@ class SearchProfilesCubit extends Cubit<SearchProfilesState> {
     final currentResults = state.maybeWhen(
       searching: (_, profiles, __, ___) => profiles,
       withResults: (_, profiles, __) => profiles,
-      orElse: () => <GitHubProfile>[],
+      orElse: () => <UserSearchModel>[],
     );
 
     final currentTotal = state.maybeWhen(

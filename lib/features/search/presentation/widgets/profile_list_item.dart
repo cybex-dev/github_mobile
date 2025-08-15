@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:github_mobile/features/search/domain/entities/profile_type.dart';
+import 'package:github_mobile/core/enums/profile_type.dart';
 
 import '../../../../core/const/svgs.dart';
 

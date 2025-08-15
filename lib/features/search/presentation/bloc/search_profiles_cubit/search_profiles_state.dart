@@ -2,11 +2,11 @@ part of 'search_profiles_cubit.dart';
 
 @freezed
 class SearchProfilesState with _$SearchProfilesState {
-  const factory SearchProfilesState.searching({required String query, List<GitHubProfile>? profiles, int? totalCount, required bool loadingMore}) = _Searching;
+  const factory SearchProfilesState.searching({required String query, List<UserSearchModel>? profiles, int? totalCount, required bool loadingMore}) = _Searching;
 
   const factory SearchProfilesState.withResults({
     required String query,
-    required List<GitHubProfile> profiles,
+    required List<UserSearchModel> profiles,
     required int totalCount,
   }) = _WithResults;
 

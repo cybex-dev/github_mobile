@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'gh_user_search_model.dart';
+part of 'user_search_model_response.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -11,24 +11,31 @@ part of 'gh_user_search_model.dart';
 
 // dart format off
 T _$identity<T>(T value) => value;
+UserSearchModelResponse _$UserSearchModelResponseFromJson(
+  Map<String, dynamic> json
+) {
+    return _GHUserSearchModel.fromJson(
+      json
+    );
+}
 
 /// @nodoc
-mixin _$GHUserSearchModel {
+mixin _$UserSearchModelResponse {
 
-@JsonKey(name: 'total_count') int get totalCount;@JsonKey(name: 'items') List<GitHubProfile> get items;
-/// Create a copy of GHUserSearchModel
+@JsonKey(name: 'total_count') int get totalCount;@JsonKey(name: 'items') List<UserSearchModel> get items;
+/// Create a copy of UserSearchModelResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$GHUserSearchModelCopyWith<GHUserSearchModel> get copyWith => _$GHUserSearchModelCopyWithImpl<GHUserSearchModel>(this as GHUserSearchModel, _$identity);
+$UserSearchModelResponseCopyWith<UserSearchModelResponse> get copyWith => _$UserSearchModelResponseCopyWithImpl<UserSearchModelResponse>(this as UserSearchModelResponse, _$identity);
 
-  /// Serializes this GHUserSearchModel to a JSON map.
+  /// Serializes this UserSearchModelResponse to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GHUserSearchModel&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount)&&const DeepCollectionEquality().equals(other.items, items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserSearchModelResponse&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount)&&const DeepCollectionEquality().equals(other.items, items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -37,18 +44,18 @@ int get hashCode => Object.hash(runtimeType,totalCount,const DeepCollectionEqual
 
 @override
 String toString() {
-  return 'GHUserSearchModel(totalCount: $totalCount, items: $items)';
+  return 'UserSearchModelResponse(totalCount: $totalCount, items: $items)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $GHUserSearchModelCopyWith<$Res>  {
-  factory $GHUserSearchModelCopyWith(GHUserSearchModel value, $Res Function(GHUserSearchModel) _then) = _$GHUserSearchModelCopyWithImpl;
+abstract mixin class $UserSearchModelResponseCopyWith<$Res>  {
+  factory $UserSearchModelResponseCopyWith(UserSearchModelResponse value, $Res Function(UserSearchModelResponse) _then) = _$UserSearchModelResponseCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'total_count') int totalCount,@JsonKey(name: 'items') List<GitHubProfile> items
+@JsonKey(name: 'total_count') int totalCount,@JsonKey(name: 'items') List<UserSearchModel> items
 });
 
 
@@ -56,28 +63,28 @@ $Res call({
 
 }
 /// @nodoc
-class _$GHUserSearchModelCopyWithImpl<$Res>
-    implements $GHUserSearchModelCopyWith<$Res> {
-  _$GHUserSearchModelCopyWithImpl(this._self, this._then);
+class _$UserSearchModelResponseCopyWithImpl<$Res>
+    implements $UserSearchModelResponseCopyWith<$Res> {
+  _$UserSearchModelResponseCopyWithImpl(this._self, this._then);
 
-  final GHUserSearchModel _self;
-  final $Res Function(GHUserSearchModel) _then;
+  final UserSearchModelResponse _self;
+  final $Res Function(UserSearchModelResponse) _then;
 
-/// Create a copy of GHUserSearchModel
+/// Create a copy of UserSearchModelResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? totalCount = null,Object? items = null,}) {
   return _then(_self.copyWith(
 totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<GitHubProfile>,
+as List<UserSearchModel>,
   ));
 }
 
 }
 
 
-/// Adds pattern-matching-related methods to [GHUserSearchModel].
-extension GHUserSearchModelPatterns on GHUserSearchModel {
+/// Adds pattern-matching-related methods to [UserSearchModelResponse].
+extension UserSearchModelResponsePatterns on UserSearchModelResponse {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -151,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'total_count')  int totalCount, @JsonKey(name: 'items')  List<GitHubProfile> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'total_count')  int totalCount, @JsonKey(name: 'items')  List<UserSearchModel> items)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GHUserSearchModel() when $default != null:
 return $default(_that.totalCount,_that.items);case _:
@@ -172,7 +179,7 @@ return $default(_that.totalCount,_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'total_count')  int totalCount, @JsonKey(name: 'items')  List<GitHubProfile> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'total_count')  int totalCount, @JsonKey(name: 'items')  List<UserSearchModel> items)  $default,) {final _that = this;
 switch (_that) {
 case _GHUserSearchModel():
 return $default(_that.totalCount,_that.items);}
@@ -189,7 +196,7 @@ return $default(_that.totalCount,_that.items);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'total_count')  int totalCount, @JsonKey(name: 'items')  List<GitHubProfile> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'total_count')  int totalCount, @JsonKey(name: 'items')  List<UserSearchModel> items)?  $default,) {final _that = this;
 switch (_that) {
 case _GHUserSearchModel() when $default != null:
 return $default(_that.totalCount,_that.items);case _:
@@ -203,20 +210,20 @@ return $default(_that.totalCount,_that.items);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _GHUserSearchModel extends GHUserSearchModel {
-   _GHUserSearchModel({@JsonKey(name: 'total_count') required this.totalCount, @JsonKey(name: 'items') required final  List<GitHubProfile> items}): _items = items,super._();
+class _GHUserSearchModel extends UserSearchModelResponse {
+   _GHUserSearchModel({@JsonKey(name: 'total_count') required this.totalCount, @JsonKey(name: 'items') required final  List<UserSearchModel> items}): _items = items,super._();
   factory _GHUserSearchModel.fromJson(Map<String, dynamic> json) => _$GHUserSearchModelFromJson(json);
 
 @override@JsonKey(name: 'total_count') final  int totalCount;
- final  List<GitHubProfile> _items;
-@override@JsonKey(name: 'items') List<GitHubProfile> get items {
+ final  List<UserSearchModel> _items;
+@override@JsonKey(name: 'items') List<UserSearchModel> get items {
   if (_items is EqualUnmodifiableListView) return _items;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_items);
 }
 
 
-/// Create a copy of GHUserSearchModel
+/// Create a copy of UserSearchModelResponse
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -238,18 +245,18 @@ int get hashCode => Object.hash(runtimeType,totalCount,const DeepCollectionEqual
 
 @override
 String toString() {
-  return 'GHUserSearchModel(totalCount: $totalCount, items: $items)';
+  return 'UserSearchModelResponse(totalCount: $totalCount, items: $items)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$GHUserSearchModelCopyWith<$Res> implements $GHUserSearchModelCopyWith<$Res> {
+abstract mixin class _$GHUserSearchModelCopyWith<$Res> implements $UserSearchModelResponseCopyWith<$Res> {
   factory _$GHUserSearchModelCopyWith(_GHUserSearchModel value, $Res Function(_GHUserSearchModel) _then) = __$GHUserSearchModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'total_count') int totalCount,@JsonKey(name: 'items') List<GitHubProfile> items
+@JsonKey(name: 'total_count') int totalCount,@JsonKey(name: 'items') List<UserSearchModel> items
 });
 
 
@@ -264,13 +271,13 @@ class __$GHUserSearchModelCopyWithImpl<$Res>
   final _GHUserSearchModel _self;
   final $Res Function(_GHUserSearchModel) _then;
 
-/// Create a copy of GHUserSearchModel
+/// Create a copy of UserSearchModelResponse
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? totalCount = null,Object? items = null,}) {
   return _then(_GHUserSearchModel(
 totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<GitHubProfile>,
+as List<UserSearchModel>,
   ));
 }
 

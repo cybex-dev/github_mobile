@@ -1,19 +1,19 @@
 import 'package:dartz/dartz.dart';
-import 'package:github_mobile/core/entities/gh_user_search_model.dart';
 
 import '../../../../core/domain/usecases/failures.dart';
 import '../../../../injection_container.dart';
+import '../../domain/entities/user_search_model_response/user_search_model_response.dart';
 import '../../domain/repositories/profiles_repository.dart';
-import '../datasources/profiles_remote_datasource.dart' show ProfilesRemoteDataSource;
+import '../datasources/search_remote_datasource.dart';
 
-class ProfilesRepositoryImpl implements ProfilesRepository {
+class SearchRepositoryImpl implements SearchRepository {
   @override
-  Future<Either<Failure, GHUserSearchModel>> searchProfiles({
+  Future<Either<Failure, UserSearchModelResponse>> searchProfiles({
     required String query,
     int? perPage,
     int? page,
   }) async {
-    final datasource = sl<ProfilesRemoteDataSource>();
+    final datasource = sl<SearchRemoteDataSource>();
 
     try {
       final response = await datasource.searchProfiles(query, page: page, perPage: perPage);

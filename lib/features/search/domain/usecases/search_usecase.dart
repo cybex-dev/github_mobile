@@ -1,11 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:github_mobile/core/entities/gh_user_search_model.dart';
 
 import '../../../../core/domain/usecases/failures.dart';
 import '../../../../core/domain/usecases/usecases.dart';
 import '../../../../injection_container.dart';
-import '../entities/github_profile.dart';
+import '../entities/user_search_model_response/user_search_model_response.dart';
 import '../repositories/profiles_repository.dart';
 
 class SearchParams extends Equatable {
@@ -19,9 +18,9 @@ class SearchParams extends Equatable {
   List<Object?> get props => [query, perPage, page];
 }
 
-class SearchUseCase implements UseCase<GHUserSearchModel, SearchParams> {
+class SearchUseCase implements UseCase<UserSearchModelResponse, SearchParams> {
   @override
-  Future<Either<Failure, GHUserSearchModel>> call(SearchParams params) async {
+  Future<Either<Failure, UserSearchModelResponse>> call(SearchParams params) async {
     if (params.query.isEmpty) {
       return const Left(
         GeneralFailure(message: 'Search query cannot be empty'),
@@ -34,7 +33,7 @@ class SearchUseCase implements UseCase<GHUserSearchModel, SearchParams> {
       return const Left(GeneralFailure(message: 'Search query is too long'));
     }
 
-    final repo = sl<ProfilesRepository>();
+    final repo = sl<SearchRepository>();
     return repo.searchProfiles(query: params.query, page: params.page, perPage: params.perPage);
   }
 }

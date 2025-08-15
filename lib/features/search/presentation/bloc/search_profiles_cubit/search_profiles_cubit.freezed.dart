@@ -125,7 +125,7 @@ return withError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query,  List<GitHubProfile>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult Function( String query,  List<GitHubProfile> profiles,  int totalCount)?  withResults,TResult Function( Failure failure)?  withError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query,  List<UserSearchModel>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult Function( String query,  List<UserSearchModel> profiles,  int totalCount)?  withResults,TResult Function( Failure failure)?  withError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Searching() when searching != null:
 return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
@@ -148,7 +148,7 @@ return withError(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query,  List<GitHubProfile>? profiles,  int? totalCount,  bool loadingMore)  searching,required TResult Function( String query,  List<GitHubProfile> profiles,  int totalCount)  withResults,required TResult Function( Failure failure)  withError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query,  List<UserSearchModel>? profiles,  int? totalCount,  bool loadingMore)  searching,required TResult Function( String query,  List<UserSearchModel> profiles,  int totalCount)  withResults,required TResult Function( Failure failure)  withError,}) {final _that = this;
 switch (_that) {
 case _Searching():
 return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults():
@@ -170,7 +170,7 @@ return withError(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query,  List<GitHubProfile>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult? Function( String query,  List<GitHubProfile> profiles,  int totalCount)?  withResults,TResult? Function( Failure failure)?  withError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query,  List<UserSearchModel>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult? Function( String query,  List<UserSearchModel> profiles,  int totalCount)?  withResults,TResult? Function( Failure failure)?  withError,}) {final _that = this;
 switch (_that) {
 case _Searching() when searching != null:
 return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
@@ -187,12 +187,12 @@ return withError(_that.failure);case _:
 
 
 class _Searching implements SearchProfilesState {
-  const _Searching({required this.query, final  List<GitHubProfile>? profiles, this.totalCount, required this.loadingMore}): _profiles = profiles;
+  const _Searching({required this.query, final  List<UserSearchModel>? profiles, this.totalCount, required this.loadingMore}): _profiles = profiles;
   
 
  final  String query;
- final  List<GitHubProfile>? _profiles;
- List<GitHubProfile>? get profiles {
+ final  List<UserSearchModel>? _profiles;
+ List<UserSearchModel>? get profiles {
   final value = _profiles;
   if (value == null) return null;
   if (_profiles is EqualUnmodifiableListView) return _profiles;
@@ -233,7 +233,7 @@ abstract mixin class _$SearchingCopyWith<$Res> implements $SearchProfilesStateCo
   factory _$SearchingCopyWith(_Searching value, $Res Function(_Searching) _then) = __$SearchingCopyWithImpl;
 @useResult
 $Res call({
- String query, List<GitHubProfile>? profiles, int? totalCount, bool loadingMore
+ String query, List<UserSearchModel>? profiles, int? totalCount, bool loadingMore
 });
 
 
@@ -254,7 +254,7 @@ class __$SearchingCopyWithImpl<$Res>
   return _then(_Searching(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,profiles: freezed == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
-as List<GitHubProfile>?,totalCount: freezed == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
+as List<UserSearchModel>?,totalCount: freezed == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int?,loadingMore: null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -267,12 +267,12 @@ as bool,
 
 
 class _WithResults implements SearchProfilesState {
-  const _WithResults({required this.query, required final  List<GitHubProfile> profiles, required this.totalCount}): _profiles = profiles;
+  const _WithResults({required this.query, required final  List<UserSearchModel> profiles, required this.totalCount}): _profiles = profiles;
   
 
  final  String query;
- final  List<GitHubProfile> _profiles;
- List<GitHubProfile> get profiles {
+ final  List<UserSearchModel> _profiles;
+ List<UserSearchModel> get profiles {
   if (_profiles is EqualUnmodifiableListView) return _profiles;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_profiles);
@@ -310,7 +310,7 @@ abstract mixin class _$WithResultsCopyWith<$Res> implements $SearchProfilesState
   factory _$WithResultsCopyWith(_WithResults value, $Res Function(_WithResults) _then) = __$WithResultsCopyWithImpl;
 @useResult
 $Res call({
- String query, List<GitHubProfile> profiles, int totalCount
+ String query, List<UserSearchModel> profiles, int totalCount
 });
 
 
@@ -331,7 +331,7 @@ class __$WithResultsCopyWithImpl<$Res>
   return _then(_WithResults(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,profiles: null == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
-as List<GitHubProfile>,totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
+as List<UserSearchModel>,totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
