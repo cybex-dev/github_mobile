@@ -14,7 +14,7 @@ class GHApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: SearchPage(),
+      home: HomeScreen(),
     );
   }
 }

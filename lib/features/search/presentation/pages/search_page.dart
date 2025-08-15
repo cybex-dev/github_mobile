@@ -7,8 +7,8 @@ import '../../domain/entities/user_search_model/user_search_model.dart';
 import '../widgets/error_text.dart';
 import '../widgets/profile_list_item.dart';
 
-class SearchPage extends StatelessWidget {
-  const SearchPage({super.key});
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
