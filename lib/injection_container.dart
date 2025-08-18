@@ -1,8 +1,7 @@
 import 'package:get_it/get_it.dart';
-import 'package:github_mobile/features/liked_users/data/datasources/local_database_datasource.dart';
-import 'package:github_mobile/features/search/presentation/bloc/search_profiles_cubit/search_profiles_cubit.dart';
 
 import 'core/database/gh_database.dart';
+import 'features/liked_users/data/datasources/local_database_datasource.dart';
 import 'features/liked_users/data/repositories/liked_user_repository_impl.dart';
 import 'features/liked_users/domain/repositories/liked_user_repository.dart';
 import 'features/liked_users/domain/usecases/check_liked_user_usecase.dart';
@@ -36,9 +35,6 @@ Future<void> init() async {
 
   /// Use Cases
   sl.registerLazySingleton(() => SearchUseCase());
-
-  /// Cubit
-  sl.registerLazySingleton(() => SearchProfilesCubit());
 
   /// MARK: Features - User Profile
   /// Data Sources

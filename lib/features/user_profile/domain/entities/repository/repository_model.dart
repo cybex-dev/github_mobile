@@ -1,13 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'gh_repo.freezed.dart';
-part 'gh_repo.g.dart';
+part 'repository_model.freezed.dart';
+part 'repository_model.g.dart';
 
 @freezed
-sealed class GHRepo with _$GHRepo {
-  const GHRepo._();
+sealed class RepositoryModel with _$RepositoryModel {
+  const RepositoryModel._();
 
-  factory GHRepo({
+  factory RepositoryModel({
     @JsonKey(name: 'name') required String name,
     @JsonKey(name: 'description') String? description,
     @JsonKey(name: 'html_url') required String htmlUrl,
@@ -16,8 +16,8 @@ sealed class GHRepo with _$GHRepo {
     @JsonKey(name: 'stargazers_count') required int stargazersCount,
     @JsonKey(name: 'forks_count') required int forksCount,
     @JsonKey(name: 'watchers') required int watchers,
-  }) = _GHRepo;
+  }) = _RepositoryModel;
 
-  factory GHRepo.fromJson(Map<String, dynamic> json) =>
-      _$GHRepoFromJson(json);
+  factory RepositoryModel.fromJson(Map<String, dynamic> json) =>
+      _$RepositoryModelFromJson(json);
 }

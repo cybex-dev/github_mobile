@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/domain/usecases/failures.dart';
 import '../../../../core/domain/usecases/usecases.dart';
 import '../../../../injection_container.dart';
-import '../entities/gh_profile/gh_profile.dart';
+import '../entities/user_account/user_account_model.dart';
 import '../repositories/user_repository.dart';
 
 class GetUserParams extends Equatable {
@@ -16,9 +16,9 @@ class GetUserParams extends Equatable {
   List<Object?> get props => [username];
 }
 
-class GetUserUseCase implements UseCase<GHProfile, GetUserParams> {
+class GetUserUseCase implements UseCase<UserAccountModel, GetUserParams> {
   @override
-  Future<Either<Failure, GHProfile>> call(GetUserParams params) async {
+  Future<Either<Failure, UserAccountModel>> call(GetUserParams params) async {
     if (params.username.isEmpty) {
       return const Left(
         GeneralFailure(message: 'Username cannot be empty'),

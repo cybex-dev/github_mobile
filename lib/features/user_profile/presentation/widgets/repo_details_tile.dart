@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:github_mobile/core/utils/datetime_utils/datetime_utils.dart';
-import 'package:github_mobile/features/user_profile/domain/entities/gh_repo/gh_repo.dart';
+
+import '../../domain/entities/repository/repository_model.dart';
 
 class RepoDetailsTile extends StatelessWidget {
-  final GHRepo repo;
+  final RepositoryModel repo;
 
   const RepoDetailsTile({super.key, required this.repo});
 

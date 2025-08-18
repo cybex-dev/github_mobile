@@ -125,7 +125,7 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<GHRepo> repos,  bool loadingMore)?  loading,TResult Function( List<GHRepo> repos,  bool hasMore)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<RepositoryModel> repos,  bool loadingMore)?  loading,TResult Function( List<RepositoryModel> repos,  bool hasMore)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading(_that.repos,_that.loadingMore);case _Loaded() when loaded != null:
@@ -148,7 +148,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<GHRepo> repos,  bool loadingMore)  loading,required TResult Function( List<GHRepo> repos,  bool hasMore)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<RepositoryModel> repos,  bool loadingMore)  loading,required TResult Function( List<RepositoryModel> repos,  bool hasMore)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
 return loading(_that.repos,_that.loadingMore);case _Loaded():
@@ -170,7 +170,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<GHRepo> repos,  bool loadingMore)?  loading,TResult? Function( List<GHRepo> repos,  bool hasMore)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<RepositoryModel> repos,  bool loadingMore)?  loading,TResult? Function( List<RepositoryModel> repos,  bool hasMore)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading(_that.repos,_that.loadingMore);case _Loaded() when loaded != null:
@@ -187,11 +187,11 @@ return error(_that.failure);case _:
 
 
 class _Loading implements UserReposState {
-  const _Loading(final  List<GHRepo> repos, this.loadingMore): _repos = repos;
+  const _Loading(final  List<RepositoryModel> repos, this.loadingMore): _repos = repos;
   
 
- final  List<GHRepo> _repos;
- List<GHRepo> get repos {
+ final  List<RepositoryModel> _repos;
+ List<RepositoryModel> get repos {
   if (_repos is EqualUnmodifiableListView) return _repos;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_repos);
@@ -229,7 +229,7 @@ abstract mixin class _$LoadingCopyWith<$Res> implements $UserReposStateCopyWith<
   factory _$LoadingCopyWith(_Loading value, $Res Function(_Loading) _then) = __$LoadingCopyWithImpl;
 @useResult
 $Res call({
- List<GHRepo> repos, bool loadingMore
+ List<RepositoryModel> repos, bool loadingMore
 });
 
 
@@ -249,7 +249,7 @@ class __$LoadingCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? repos = null,Object? loadingMore = null,}) {
   return _then(_Loading(
 null == repos ? _self._repos : repos // ignore: cast_nullable_to_non_nullable
-as List<GHRepo>,null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
+as List<RepositoryModel>,null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -261,11 +261,11 @@ as bool,
 
 
 class _Loaded implements UserReposState {
-  const _Loaded(final  List<GHRepo> repos, this.hasMore): _repos = repos;
+  const _Loaded(final  List<RepositoryModel> repos, this.hasMore): _repos = repos;
   
 
- final  List<GHRepo> _repos;
- List<GHRepo> get repos {
+ final  List<RepositoryModel> _repos;
+ List<RepositoryModel> get repos {
   if (_repos is EqualUnmodifiableListView) return _repos;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_repos);
@@ -303,7 +303,7 @@ abstract mixin class _$LoadedCopyWith<$Res> implements $UserReposStateCopyWith<$
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- List<GHRepo> repos, bool hasMore
+ List<RepositoryModel> repos, bool hasMore
 });
 
 
@@ -323,7 +323,7 @@ class __$LoadedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? repos = null,Object? hasMore = null,}) {
   return _then(_Loaded(
 null == repos ? _self._repos : repos // ignore: cast_nullable_to_non_nullable
-as List<GHRepo>,null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as List<RepositoryModel>,null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

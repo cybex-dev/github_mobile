@@ -125,7 +125,7 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( GHProfile profile)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( UserAccountModel profile)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
@@ -148,7 +148,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( GHProfile profile)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( UserAccountModel profile)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
 return loading();case _Loaded():
@@ -170,7 +170,7 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( GHProfile profile)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( UserAccountModel profile)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
@@ -222,7 +222,7 @@ class _Loaded implements UserAccountState {
   const _Loaded(this.profile);
   
 
- final  GHProfile profile;
+ final  UserAccountModel profile;
 
 /// Create a copy of UserAccountState
 /// with the given fields replaced by the non-null parameter values.
@@ -254,11 +254,11 @@ abstract mixin class _$LoadedCopyWith<$Res> implements $UserAccountStateCopyWith
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- GHProfile profile
+ UserAccountModel profile
 });
 
 
-$GHProfileCopyWith<$Res> get profile;
+$UserAccountModelCopyWith<$Res> get profile;
 
 }
 /// @nodoc
@@ -274,7 +274,7 @@ class __$LoadedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? profile = null,}) {
   return _then(_Loaded(
 null == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
-as GHProfile,
+as UserAccountModel,
   ));
 }
 
@@ -282,9 +282,9 @@ as GHProfile,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$GHProfileCopyWith<$Res> get profile {
+$UserAccountModelCopyWith<$Res> get profile {
   
-  return $GHProfileCopyWith<$Res>(_self.profile, (value) {
+  return $UserAccountModelCopyWith<$Res>(_self.profile, (value) {
     return _then(_self.copyWith(profile: value));
   });
 }

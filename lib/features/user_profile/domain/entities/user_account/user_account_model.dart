@@ -2,14 +2,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../../../core/enums/profile_type.dart';
 
-part 'gh_profile.freezed.dart';
-part 'gh_profile.g.dart';
+part 'user_account_model.freezed.dart';
+part 'user_account_model.g.dart';
 
 @freezed
-sealed class GHProfile with _$GHProfile {
-  const GHProfile._();
+sealed class UserAccountModel with _$UserAccountModel {
+  const UserAccountModel._();
 
-  factory GHProfile({
+  factory UserAccountModel({
     @JsonKey(name: 'login') required String username,
     @JsonKey(name: 'avatar_url') String? avatarUrl,
     @JsonKey(name: 'type') required ProfileType type,
@@ -20,8 +20,8 @@ sealed class GHProfile with _$GHProfile {
     @JsonKey(name: 'public_gists') required int publicGists,
     @JsonKey(name: 'public_repos') required int publicRepos,
     @JsonKey(name: 'created_at') required DateTime createdAt,
-  }) = _GHProfile;
+  }) = _UserAccountModel;
 
-  factory GHProfile.fromJson(Map<String, dynamic> json) =>
-      _$GHProfileFromJson(json);
+  factory UserAccountModel.fromJson(Map<String, dynamic> json) =>
+      _$UserAccountModelFromJson(json);
 }

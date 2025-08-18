@@ -1,15 +1,13 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:github_mobile/features/liked_users/domain/usecases/check_liked_user_usecase.dart';
 
 import '../../../../../core/domain/usecases/failures.dart';
 import '../../../../../injection_container.dart';
-import '../../../domain/entities/gh_profile/gh_profile.dart';
+import '../../../domain/entities/user_account/user_account_model.dart';
 import '../../../domain/usecases/get_user_usecase.dart';
 
-part 'user_account_state.dart';
-
 part 'user_account_cubit.freezed.dart';
+part 'user_account_state.dart';
 
 class UserAccountCubit extends Cubit<UserAccountState> {
   final String _username;

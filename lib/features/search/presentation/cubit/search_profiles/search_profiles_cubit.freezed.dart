@@ -125,11 +125,11 @@ return withError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query,  List<UserSearchModel>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult Function( String query,  List<UserSearchModel> profiles,  int totalCount)?  withResults,TResult Function( Failure failure)?  withError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String query,  List<UserSearchModel>? currentResults,  int? totalCount,  bool loadingMore)?  searching,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalCount)?  withResults,TResult Function( Failure failure)?  withError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Searching() when searching != null:
-return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
-return withResults(_that.query,_that.profiles,_that.totalCount);case _WithError() when withError != null:
+return searching(_that.query,_that.currentResults,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
+return withResults(_that.query,_that.searchResults,_that.totalCount);case _WithError() when withError != null:
 return withError(_that.failure);case _:
   return orElse();
 
@@ -148,11 +148,11 @@ return withError(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query,  List<UserSearchModel>? profiles,  int? totalCount,  bool loadingMore)  searching,required TResult Function( String query,  List<UserSearchModel> profiles,  int totalCount)  withResults,required TResult Function( Failure failure)  withError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String query,  List<UserSearchModel>? currentResults,  int? totalCount,  bool loadingMore)  searching,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalCount)  withResults,required TResult Function( Failure failure)  withError,}) {final _that = this;
 switch (_that) {
 case _Searching():
-return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults():
-return withResults(_that.query,_that.profiles,_that.totalCount);case _WithError():
+return searching(_that.query,_that.currentResults,_that.totalCount,_that.loadingMore);case _WithResults():
+return withResults(_that.query,_that.searchResults,_that.totalCount);case _WithError():
 return withError(_that.failure);case _:
   throw StateError('Unexpected subclass');
 
@@ -170,11 +170,11 @@ return withError(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query,  List<UserSearchModel>? profiles,  int? totalCount,  bool loadingMore)?  searching,TResult? Function( String query,  List<UserSearchModel> profiles,  int totalCount)?  withResults,TResult? Function( Failure failure)?  withError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String query,  List<UserSearchModel>? currentResults,  int? totalCount,  bool loadingMore)?  searching,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalCount)?  withResults,TResult? Function( Failure failure)?  withError,}) {final _that = this;
 switch (_that) {
 case _Searching() when searching != null:
-return searching(_that.query,_that.profiles,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
-return withResults(_that.query,_that.profiles,_that.totalCount);case _WithError() when withError != null:
+return searching(_that.query,_that.currentResults,_that.totalCount,_that.loadingMore);case _WithResults() when withResults != null:
+return withResults(_that.query,_that.searchResults,_that.totalCount);case _WithError() when withError != null:
 return withError(_that.failure);case _:
   return null;
 
@@ -187,21 +187,21 @@ return withError(_that.failure);case _:
 
 
 class _Searching implements SearchProfilesState {
-  const _Searching({required this.query, final  List<UserSearchModel>? profiles, this.totalCount, required this.loadingMore}): _profiles = profiles;
+  const _Searching({required this.query, final  List<UserSearchModel>? currentResults, this.totalCount, this.loadingMore = false}): _currentResults = currentResults;
   
 
  final  String query;
- final  List<UserSearchModel>? _profiles;
- List<UserSearchModel>? get profiles {
-  final value = _profiles;
+ final  List<UserSearchModel>? _currentResults;
+ List<UserSearchModel>? get currentResults {
+  final value = _currentResults;
   if (value == null) return null;
-  if (_profiles is EqualUnmodifiableListView) return _profiles;
+  if (_currentResults is EqualUnmodifiableListView) return _currentResults;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(value);
 }
 
  final  int? totalCount;
- final  bool loadingMore;
+@JsonKey() final  bool loadingMore;
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
@@ -213,16 +213,16 @@ _$SearchingCopyWith<_Searching> get copyWith => __$SearchingCopyWithImpl<_Search
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._profiles, _profiles)&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._currentResults, _currentResults)&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_profiles),totalCount,loadingMore);
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_currentResults),totalCount,loadingMore);
 
 @override
 String toString() {
-  return 'SearchProfilesState.searching(query: $query, profiles: $profiles, totalCount: $totalCount, loadingMore: $loadingMore)';
+  return 'SearchProfilesState.searching(query: $query, currentResults: $currentResults, totalCount: $totalCount, loadingMore: $loadingMore)';
 }
 
 
@@ -233,7 +233,7 @@ abstract mixin class _$SearchingCopyWith<$Res> implements $SearchProfilesStateCo
   factory _$SearchingCopyWith(_Searching value, $Res Function(_Searching) _then) = __$SearchingCopyWithImpl;
 @useResult
 $Res call({
- String query, List<UserSearchModel>? profiles, int? totalCount, bool loadingMore
+ String query, List<UserSearchModel>? currentResults, int? totalCount, bool loadingMore
 });
 
 
@@ -250,10 +250,10 @@ class __$SearchingCopyWithImpl<$Res>
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? profiles = freezed,Object? totalCount = freezed,Object? loadingMore = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? currentResults = freezed,Object? totalCount = freezed,Object? loadingMore = null,}) {
   return _then(_Searching(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,profiles: freezed == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
+as String,currentResults: freezed == currentResults ? _self._currentResults : currentResults // ignore: cast_nullable_to_non_nullable
 as List<UserSearchModel>?,totalCount: freezed == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int?,loadingMore: null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -267,15 +267,15 @@ as bool,
 
 
 class _WithResults implements SearchProfilesState {
-  const _WithResults({required this.query, required final  List<UserSearchModel> profiles, required this.totalCount}): _profiles = profiles;
+  const _WithResults({required this.query, required final  List<UserSearchModel> searchResults, required this.totalCount}): _searchResults = searchResults;
   
 
  final  String query;
- final  List<UserSearchModel> _profiles;
- List<UserSearchModel> get profiles {
-  if (_profiles is EqualUnmodifiableListView) return _profiles;
+ final  List<UserSearchModel> _searchResults;
+ List<UserSearchModel> get searchResults {
+  if (_searchResults is EqualUnmodifiableListView) return _searchResults;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_profiles);
+  return EqualUnmodifiableListView(_searchResults);
 }
 
  final  int totalCount;
@@ -290,16 +290,16 @@ _$WithResultsCopyWith<_WithResults> get copyWith => __$WithResultsCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WithResults&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._profiles, _profiles)&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WithResults&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalCount, totalCount) || other.totalCount == totalCount));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_profiles),totalCount);
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalCount);
 
 @override
 String toString() {
-  return 'SearchProfilesState.withResults(query: $query, profiles: $profiles, totalCount: $totalCount)';
+  return 'SearchProfilesState.withResults(query: $query, searchResults: $searchResults, totalCount: $totalCount)';
 }
 
 
@@ -310,7 +310,7 @@ abstract mixin class _$WithResultsCopyWith<$Res> implements $SearchProfilesState
   factory _$WithResultsCopyWith(_WithResults value, $Res Function(_WithResults) _then) = __$WithResultsCopyWithImpl;
 @useResult
 $Res call({
- String query, List<UserSearchModel> profiles, int totalCount
+ String query, List<UserSearchModel> searchResults, int totalCount
 });
 
 
@@ -327,10 +327,10 @@ class __$WithResultsCopyWithImpl<$Res>
 
 /// Create a copy of SearchProfilesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? profiles = null,Object? totalCount = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalCount = null,}) {
   return _then(_WithResults(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
-as String,profiles: null == profiles ? _self._profiles : profiles // ignore: cast_nullable_to_non_nullable
+as String,searchResults: null == searchResults ? _self._searchResults : searchResults // ignore: cast_nullable_to_non_nullable
 as List<UserSearchModel>,totalCount: null == totalCount ? _self.totalCount : totalCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));

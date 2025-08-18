@@ -1,16 +1,16 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:github_mobile/features/liked_users/domain/usecases/remove_like_user_usecase.dart';
-import 'package:github_mobile/features/liked_users/domain/usecases/set_like_user_usecase.dart';
-import 'package:github_mobile/features/search/domain/entities/user_search_model/user_search_model.dart';
 
+import '../../../../core/domain/usecases/failures.dart';
 import '../../../../injection_container.dart';
-import '../../../user_profile/domain/entities/gh_profile/gh_profile.dart';
+import '../../../search/domain/entities/user_search_model/user_search_model.dart';
+import '../../../user_profile/domain/entities/user_account/user_account_model.dart';
 import '../../domain/usecases/get_liked_users_usecase.dart';
-
-part 'liked_users_state.dart';
+import '../../domain/usecases/remove_like_user_usecase.dart';
+import '../../domain/usecases/set_like_user_usecase.dart';
 
 part 'liked_users_cubit.freezed.dart';
+part 'liked_users_state.dart';
 
 class LikedUsersCubit extends Cubit<LikedUsersState> {
   LikedUsersCubit() : super(const LikedUsersState.loading());
@@ -20,11 +20,14 @@ class LikedUsersCubit extends Cubit<LikedUsersState> {
     final result = await usecase(const GetLikedUsersParams());
     result.fold(
       (failure) => emit(LikedUsersState.error(failure)),
-      (users) => emit(LikedUsersState.loaded(users)),
+      (users) {
+        print("Fetched liked users: ${users.length}: ${users.map((e) => e.username).join(", ")}");
+        emit(LikedUsersState.loaded(users));
+      },
     );
   }
 
-  Future<void> likeUser({required GHProfile profile, required Function() onSuccess}) async {
+  Future<void> likeUser({required UserAccountModel profile, required Function() onSuccess}) async {
     final userSearchModel = UserSearchModel(
       username: profile.username,
       avatarUrl: profile.avatarUrl ?? "",

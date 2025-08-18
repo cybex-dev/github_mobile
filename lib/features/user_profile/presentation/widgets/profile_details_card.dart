@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/utils/datetime_utils/datetime_utils.dart';
 import '../../../../core/widgets/cached_avatar_image.dart';
-import '../../domain/entities/gh_profile/gh_profile.dart';
+import '../../domain/entities/user_account/user_account_model.dart';
 
 class ProfileDetailsCard extends StatelessWidget {
-  final GHProfile profile;
+  final UserAccountModel profile;
 
   const ProfileDetailsCard({super.key, required this.profile});
 

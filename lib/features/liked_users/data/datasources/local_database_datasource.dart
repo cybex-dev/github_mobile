@@ -25,7 +25,7 @@ class LocalDatabaseDataSource {
                   ),
                 ),
               )
-              .toList();
+              .toList(growable: true);
           return GHResponse.withBody(users);
         })
         .catchError((error) {

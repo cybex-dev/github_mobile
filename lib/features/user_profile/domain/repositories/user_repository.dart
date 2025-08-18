@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
+import 'package:github_mobile/features/user_profile/domain/entities/repository/repository_model.dart';
 
 import '../../../../core/domain/usecases/failures.dart';
-import '../entities/gh_profile/gh_profile.dart';
-import '../entities/gh_repo/gh_repo.dart';
+import '../entities/user_account/user_account_model.dart';
 
 abstract class UserRepository {
-  Future<Either<Failure, GHProfile>> getUser(String username);
-  Future<Either<Failure, List<GHRepo>>> getRepositories(String username, {int? perPage, int? page});
+  Future<Either<Failure, UserAccountModel>> getUser(String username);
+  Future<Either<Failure, List<RepositoryModel>>> getRepositories(String username, {int? perPage, int? page});
 }

@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:github_mobile/features/user_profile/presentation/bloc/user_account_repos_cubit/user_repos_cubit.dart';
-import 'package:github_mobile/features/user_profile/presentation/widgets/repo_details_tile.dart';
 
-import '../../../gh_router/gh_router.dart';
 import '../../../liked_users/presentation/cubit/liked_users_cubit.dart';
-import '../../domain/entities/gh_profile/gh_profile.dart';
-import '../../domain/entities/gh_repo/gh_repo.dart';
+import '../../domain/entities/repository/repository_model.dart';
+import '../../domain/entities/user_account/user_account_model.dart';
 import '../bloc/user_account_cubit/user_account_cubit.dart';
+import '../bloc/user_account_repos_cubit/user_repos_cubit.dart';
 import '../widgets/profile_details_card.dart';
+import '../widgets/repo_details_tile.dart';
 
 class AccountDetailsScreen extends StatelessWidget {
   const AccountDetailsScreen({super.key});
@@ -72,7 +71,7 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class _HeartIcon extends StatelessWidget {
-  final GHProfile profile;
+  final UserAccountModel profile;
 
   const _HeartIcon({super.key, required this.profile});
 
@@ -123,7 +122,7 @@ class _HeartIcon extends StatelessWidget {
 }
 
 class _PageContent extends StatefulWidget {
-  final GHProfile profile;
+  final UserAccountModel profile;
 
   const _PageContent({super.key, required this.profile});
 
@@ -158,10 +157,14 @@ class _RepoContent extends StatelessWidget {
         return state.when(
           error: (failure) => Center(child: Text('Error: ${failure.message}')),
           loading: (repos, loadingMore) {
-            return _RepoListView(
-              list: repos,
-              loadingMore: true,
-            );
+            if(repos.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            } else {
+              return _RepoListView(
+                list: repos,
+                loadingMore: true,
+              );
+            }
           },
           loaded: (repos, hasMore) => _RepoListView(
             list: repos,
@@ -174,7 +177,7 @@ class _RepoContent extends StatelessWidget {
 }
 
 class _RepoListView extends StatelessWidget {
-  final List<GHRepo> list;
+  final List<RepositoryModel> list;
   final bool hasMore;
   final bool loadingMore;
 
@@ -224,6 +227,5 @@ class _RepoListView extends StatelessWidget {
         ),
       ],
     );
-    ;
   }
 }

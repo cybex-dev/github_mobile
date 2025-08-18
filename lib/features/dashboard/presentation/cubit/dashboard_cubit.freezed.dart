@@ -1,0 +1,460 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'dashboard_cubit.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$DashboardState {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardState);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'DashboardState()';
+}
+
+
+}
+
+/// @nodoc
+class $DashboardStateCopyWith<$Res>  {
+$DashboardStateCopyWith(DashboardState _, $Res Function(DashboardState) __);
+}
+
+
+/// Adds pattern-matching-related methods to [DashboardState].
+extension DashboardStatePatterns on DashboardState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Loading value)?  loading,TResult Function( _Loaded value)?  loaded,TResult Function( _Searching value)?  searching,TResult Function( _Error value)?  error,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Loading() when loading != null:
+return loading(_that);case _Loaded() when loaded != null:
+return loaded(_that);case _Searching() when searching != null:
+return searching(_that);case _Error() when error != null:
+return error(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Loading value)  loading,required TResult Function( _Loaded value)  loaded,required TResult Function( _Searching value)  searching,required TResult Function( _Error value)  error,}){
+final _that = this;
+switch (_that) {
+case _Loading():
+return loading(_that);case _Loaded():
+return loaded(_that);case _Searching():
+return searching(_that);case _Error():
+return error(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Loading value)?  loading,TResult? Function( _Loaded value)?  loaded,TResult? Function( _Searching value)?  searching,TResult? Function( _Error value)?  error,}){
+final _that = this;
+switch (_that) {
+case _Loading() when loading != null:
+return loading(_that);case _Loaded() when loaded != null:
+return loaded(_that);case _Searching() when searching != null:
+return searching(_that);case _Error() when error != null:
+return error(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers)?  loaded,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers)?  searching,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Loading() when loading != null:
+return loading();case _Loaded() when loaded != null:
+return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers);case _Searching() when searching != null:
+return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers);case _Error() when error != null:
+return error(_that.failure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers)  loaded,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers)  searching,required TResult Function( Failure failure)  error,}) {final _that = this;
+switch (_that) {
+case _Loading():
+return loading();case _Loaded():
+return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers);case _Searching():
+return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers);case _Error():
+return error(_that.failure);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers)?  loaded,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers)?  searching,TResult? Function( Failure failure)?  error,}) {final _that = this;
+switch (_that) {
+case _Loading() when loading != null:
+return loading();case _Loaded() when loaded != null:
+return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers);case _Searching() when searching != null:
+return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers);case _Error() when error != null:
+return error(_that.failure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _Loading implements DashboardState {
+  const _Loading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'DashboardState.loading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _Loaded implements DashboardState {
+  const _Loaded({required this.query, required final  List<UserSearchModel> searchResults, required this.totalResults, required final  List<UserSearchModel> likedUsers}): _searchResults = searchResults,_likedUsers = likedUsers;
+  
+
+ final  String query;
+ final  List<UserSearchModel> _searchResults;
+ List<UserSearchModel> get searchResults {
+  if (_searchResults is EqualUnmodifiableListView) return _searchResults;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_searchResults);
+}
+
+ final  int totalResults;
+ final  List<UserSearchModel> _likedUsers;
+ List<UserSearchModel> get likedUsers {
+  if (_likedUsers is EqualUnmodifiableListView) return _likedUsers;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_likedUsers);
+}
+
+
+/// Create a copy of DashboardState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalResults, totalResults) || other.totalResults == totalResults)&&const DeepCollectionEquality().equals(other._likedUsers, _likedUsers));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalResults,const DeepCollectionEquality().hash(_likedUsers));
+
+@override
+String toString() {
+  return 'DashboardState.loaded(query: $query, searchResults: $searchResults, totalResults: $totalResults, likedUsers: $likedUsers)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LoadedCopyWith<$Res> implements $DashboardStateCopyWith<$Res> {
+  factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
+@useResult
+$Res call({
+ String query, List<UserSearchModel> searchResults, int totalResults, List<UserSearchModel> likedUsers
+});
+
+
+
+
+}
+/// @nodoc
+class __$LoadedCopyWithImpl<$Res>
+    implements _$LoadedCopyWith<$Res> {
+  __$LoadedCopyWithImpl(this._self, this._then);
+
+  final _Loaded _self;
+  final $Res Function(_Loaded) _then;
+
+/// Create a copy of DashboardState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalResults = null,Object? likedUsers = null,}) {
+  return _then(_Loaded(
+query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,searchResults: null == searchResults ? _self._searchResults : searchResults // ignore: cast_nullable_to_non_nullable
+as List<UserSearchModel>,totalResults: null == totalResults ? _self.totalResults : totalResults // ignore: cast_nullable_to_non_nullable
+as int,likedUsers: null == likedUsers ? _self._likedUsers : likedUsers // ignore: cast_nullable_to_non_nullable
+as List<UserSearchModel>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _Searching implements DashboardState {
+  const _Searching({required this.query, required final  List<UserSearchModel> searchResults, required this.totalResults, required this.loadingMore, required final  List<UserSearchModel> likedUsers}): _searchResults = searchResults,_likedUsers = likedUsers;
+  
+
+ final  String query;
+ final  List<UserSearchModel> _searchResults;
+ List<UserSearchModel> get searchResults {
+  if (_searchResults is EqualUnmodifiableListView) return _searchResults;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_searchResults);
+}
+
+ final  int totalResults;
+ final  bool loadingMore;
+ final  List<UserSearchModel> _likedUsers;
+ List<UserSearchModel> get likedUsers {
+  if (_likedUsers is EqualUnmodifiableListView) return _likedUsers;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_likedUsers);
+}
+
+
+/// Create a copy of DashboardState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SearchingCopyWith<_Searching> get copyWith => __$SearchingCopyWithImpl<_Searching>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalResults, totalResults) || other.totalResults == totalResults)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore)&&const DeepCollectionEquality().equals(other._likedUsers, _likedUsers));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalResults,loadingMore,const DeepCollectionEquality().hash(_likedUsers));
+
+@override
+String toString() {
+  return 'DashboardState.searching(query: $query, searchResults: $searchResults, totalResults: $totalResults, loadingMore: $loadingMore, likedUsers: $likedUsers)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SearchingCopyWith<$Res> implements $DashboardStateCopyWith<$Res> {
+  factory _$SearchingCopyWith(_Searching value, $Res Function(_Searching) _then) = __$SearchingCopyWithImpl;
+@useResult
+$Res call({
+ String query, List<UserSearchModel> searchResults, int totalResults, bool loadingMore, List<UserSearchModel> likedUsers
+});
+
+
+
+
+}
+/// @nodoc
+class __$SearchingCopyWithImpl<$Res>
+    implements _$SearchingCopyWith<$Res> {
+  __$SearchingCopyWithImpl(this._self, this._then);
+
+  final _Searching _self;
+  final $Res Function(_Searching) _then;
+
+/// Create a copy of DashboardState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalResults = null,Object? loadingMore = null,Object? likedUsers = null,}) {
+  return _then(_Searching(
+query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,searchResults: null == searchResults ? _self._searchResults : searchResults // ignore: cast_nullable_to_non_nullable
+as List<UserSearchModel>,totalResults: null == totalResults ? _self.totalResults : totalResults // ignore: cast_nullable_to_non_nullable
+as int,loadingMore: null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
+as bool,likedUsers: null == likedUsers ? _self._likedUsers : likedUsers // ignore: cast_nullable_to_non_nullable
+as List<UserSearchModel>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _Error implements DashboardState {
+  const _Error(this.failure);
+  
+
+ final  Failure failure;
+
+/// Create a copy of DashboardState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ErrorCopyWith<_Error> get copyWith => __$ErrorCopyWithImpl<_Error>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Error&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,failure);
+
+@override
+String toString() {
+  return 'DashboardState.error(failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ErrorCopyWith<$Res> implements $DashboardStateCopyWith<$Res> {
+  factory _$ErrorCopyWith(_Error value, $Res Function(_Error) _then) = __$ErrorCopyWithImpl;
+@useResult
+$Res call({
+ Failure failure
+});
+
+
+
+
+}
+/// @nodoc
+class __$ErrorCopyWithImpl<$Res>
+    implements _$ErrorCopyWith<$Res> {
+  __$ErrorCopyWithImpl(this._self, this._then);
+
+  final _Error _self;
+  final $Res Function(_Error) _then;
+
+/// Create a copy of DashboardState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
+  return _then(_Error(
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
+  ));
+}
+
+
+}
+
+// dart format on

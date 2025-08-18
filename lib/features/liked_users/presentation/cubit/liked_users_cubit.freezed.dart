@@ -125,12 +125,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<UserSearchModel> users)?  loaded,TResult Function( dynamic Failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( List<UserSearchModel> users)?  loaded,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
 return loaded(_that.users);case _Failure() when error != null:
-return error(_that.Failure);case _:
+return error(_that.failure);case _:
   return orElse();
 
 }
@@ -148,12 +148,12 @@ return error(_that.Failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<UserSearchModel> users)  loaded,required TResult Function( dynamic Failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( List<UserSearchModel> users)  loaded,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
 return loading();case _Loaded():
 return loaded(_that.users);case _Failure():
-return error(_that.Failure);case _:
+return error(_that.failure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -170,12 +170,12 @@ return error(_that.Failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<UserSearchModel> users)?  loaded,TResult? Function( dynamic Failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( List<UserSearchModel> users)?  loaded,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
 return loaded(_that.users);case _Failure() when error != null:
-return error(_that.Failure);case _:
+return error(_that.failure);case _:
   return null;
 
 }
@@ -291,10 +291,10 @@ as List<UserSearchModel>,
 
 
 class _Failure implements LikedUsersState {
-  const _Failure(this.Failure);
+  const _Failure(this.failure);
   
 
- final  dynamic Failure;
+ final  Failure failure;
 
 /// Create a copy of LikedUsersState
 /// with the given fields replaced by the non-null parameter values.
@@ -306,16 +306,16 @@ _$FailureCopyWith<_Failure> get copyWith => __$FailureCopyWithImpl<_Failure>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&const DeepCollectionEquality().equals(other.Failure, Failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failure&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(Failure));
+int get hashCode => Object.hash(runtimeType,failure);
 
 @override
 String toString() {
-  return 'LikedUsersState.error(Failure: $Failure)';
+  return 'LikedUsersState.error(failure: $failure)';
 }
 
 
@@ -326,7 +326,7 @@ abstract mixin class _$FailureCopyWith<$Res> implements $LikedUsersStateCopyWith
   factory _$FailureCopyWith(_Failure value, $Res Function(_Failure) _then) = __$FailureCopyWithImpl;
 @useResult
 $Res call({
- dynamic Failure
+ Failure failure
 });
 
 
@@ -343,10 +343,10 @@ class __$FailureCopyWithImpl<$Res>
 
 /// Create a copy of LikedUsersState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? Failure = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(_Failure(
-freezed == Failure ? _self.Failure : Failure // ignore: cast_nullable_to_non_nullable
-as dynamic,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
   ));
 }
 

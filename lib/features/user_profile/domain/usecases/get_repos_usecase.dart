@@ -1,12 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:github_mobile/features/user_profile/domain/entities/gh_repo/gh_repo.dart';
-import 'package:github_mobile/features/user_profile/domain/repositories/user_repository.dart';
 
 import '../../../../core/domain/usecases/failures.dart';
 import '../../../../core/domain/usecases/usecases.dart';
 import '../../../../injection_container.dart';
-import '../../../search/domain/entities/user_search_model_response/user_search_model_response.dart';
+import '../entities/repository/repository_model.dart';
+import '../repositories/user_repository.dart';
 
 class GetReposParams extends Equatable {
   final String username;
@@ -19,9 +18,9 @@ class GetReposParams extends Equatable {
   List<Object?> get props => [username, perPage, page];
 }
 
-class GetReposUseCase implements UseCase<List<GHRepo>, GetReposParams> {
+class GetReposUseCase implements UseCase<List<RepositoryModel>, GetReposParams> {
   @override
-  Future<Either<Failure, List<GHRepo>>> call(GetReposParams params) async {
+  Future<Either<Failure, List<RepositoryModel>>> call(GetReposParams params) async {
     if (params.username.isEmpty) {
       return const Left(
         GeneralFailure(message: 'Search query cannot be empty'),

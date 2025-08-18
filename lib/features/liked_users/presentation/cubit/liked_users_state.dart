@@ -4,5 +4,5 @@ part of 'liked_users_cubit.dart';
 class LikedUsersState with _$LikedUsersState {
   const factory LikedUsersState.loading() = _Loading;
   const factory LikedUsersState.loaded(List<UserSearchModel> users) = _Loaded;
-  const factory LikedUsersState.error(Failure) = _Failure;
+  const factory LikedUsersState.error(Failure failure) = _Failure;
 }

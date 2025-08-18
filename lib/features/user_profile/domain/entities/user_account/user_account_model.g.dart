@@ -1,25 +1,26 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'gh_profile.dart';
+part of 'user_account_model.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-_GHProfile _$GHProfileFromJson(Map<String, dynamic> json) => _GHProfile(
-  username: json['login'] as String,
-  avatarUrl: json['avatar_url'] as String?,
-  type: $enumDecode(_$ProfileTypeEnumMap, json['type']),
-  name: json['name'] as String?,
-  bio: json['bio'] as String?,
-  followers: (json['followers'] as num).toInt(),
-  following: (json['following'] as num).toInt(),
-  publicGists: (json['public_gists'] as num).toInt(),
-  publicRepos: (json['public_repos'] as num).toInt(),
-  createdAt: DateTime.parse(json['created_at'] as String),
-);
+_UserAccountModel _$UserAccountModelFromJson(Map<String, dynamic> json) =>
+    _UserAccountModel(
+      username: json['login'] as String,
+      avatarUrl: json['avatar_url'] as String?,
+      type: $enumDecode(_$ProfileTypeEnumMap, json['type']),
+      name: json['name'] as String?,
+      bio: json['bio'] as String?,
+      followers: (json['followers'] as num).toInt(),
+      following: (json['following'] as num).toInt(),
+      publicGists: (json['public_gists'] as num).toInt(),
+      publicRepos: (json['public_repos'] as num).toInt(),
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
 
-Map<String, dynamic> _$GHProfileToJson(_GHProfile instance) =>
+Map<String, dynamic> _$UserAccountModelToJson(_UserAccountModel instance) =>
     <String, dynamic>{
       'login': instance.username,
       'avatar_url': instance.avatarUrl,

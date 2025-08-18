@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:github_mobile/features/liked_users/presentation/cubit/liked_users_cubit.dart';
 
 import 'core/const/const.dart';
-import 'features/search/presentation/pages/search_page.dart';
+import 'features/dashboard/presentation/pages/dashboard_page.dart';
+import 'features/liked_users/presentation/cubit/liked_users_cubit.dart';
 import 'injection_container.dart';
 
 class GHApp extends StatelessWidget {
@@ -23,7 +23,7 @@ class GHApp extends StatelessWidget {
           primarySwatch: Colors.blue,
           visualDensity: VisualDensity.adaptivePlatformDensity,
         ),
-        home: HomeScreen(),
+        home: DashboardPage(),
       ),
     );
   }
