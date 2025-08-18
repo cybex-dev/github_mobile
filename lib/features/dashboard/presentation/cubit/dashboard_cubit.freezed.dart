@@ -128,12 +128,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers)?  loaded,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers)?  searching,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers,  List<String> previousSearches)?  loaded,TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers,  List<String> previousSearches)?  searching,TResult Function( Failure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
-return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers);case _Searching() when searching != null:
-return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers);case _Error() when error != null:
+return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers,_that.previousSearches);case _Searching() when searching != null:
+return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers,_that.previousSearches);case _Error() when error != null:
 return error(_that.failure);case _:
   return orElse();
 
@@ -152,12 +152,12 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers)  loaded,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers)  searching,required TResult Function( Failure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers,  List<String> previousSearches)  loaded,required TResult Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers,  List<String> previousSearches)  searching,required TResult Function( Failure failure)  error,}) {final _that = this;
 switch (_that) {
 case _Loading():
 return loading();case _Loaded():
-return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers);case _Searching():
-return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers);case _Error():
+return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers,_that.previousSearches);case _Searching():
+return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers,_that.previousSearches);case _Error():
 return error(_that.failure);case _:
   throw StateError('Unexpected subclass');
 
@@ -175,12 +175,12 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers)?  loaded,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers)?  searching,TResult? Function( Failure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  List<UserSearchModel> likedUsers,  List<String> previousSearches)?  loaded,TResult? Function( String query,  List<UserSearchModel> searchResults,  int totalResults,  bool loadingMore,  List<UserSearchModel> likedUsers,  List<String> previousSearches)?  searching,TResult? Function( Failure failure)?  error,}) {final _that = this;
 switch (_that) {
 case _Loading() when loading != null:
 return loading();case _Loaded() when loaded != null:
-return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers);case _Searching() when searching != null:
-return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers);case _Error() when error != null:
+return loaded(_that.query,_that.searchResults,_that.totalResults,_that.likedUsers,_that.previousSearches);case _Searching() when searching != null:
+return searching(_that.query,_that.searchResults,_that.totalResults,_that.loadingMore,_that.likedUsers,_that.previousSearches);case _Error() when error != null:
 return error(_that.failure);case _:
   return null;
 
@@ -225,7 +225,7 @@ String toString() {
 
 
 class _Loaded implements DashboardState {
-  const _Loaded({required this.query, required final  List<UserSearchModel> searchResults, required this.totalResults, required final  List<UserSearchModel> likedUsers}): _searchResults = searchResults,_likedUsers = likedUsers;
+  const _Loaded({required this.query, required final  List<UserSearchModel> searchResults, required this.totalResults, required final  List<UserSearchModel> likedUsers, required final  List<String> previousSearches}): _searchResults = searchResults,_likedUsers = likedUsers,_previousSearches = previousSearches;
   
 
  final  String query;
@@ -244,6 +244,13 @@ class _Loaded implements DashboardState {
   return EqualUnmodifiableListView(_likedUsers);
 }
 
+ final  List<String> _previousSearches;
+ List<String> get previousSearches {
+  if (_previousSearches is EqualUnmodifiableListView) return _previousSearches;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_previousSearches);
+}
+
 
 /// Create a copy of DashboardState
 /// with the given fields replaced by the non-null parameter values.
@@ -255,16 +262,16 @@ _$LoadedCopyWith<_Loaded> get copyWith => __$LoadedCopyWithImpl<_Loaded>(this, _
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalResults, totalResults) || other.totalResults == totalResults)&&const DeepCollectionEquality().equals(other._likedUsers, _likedUsers));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Loaded&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalResults, totalResults) || other.totalResults == totalResults)&&const DeepCollectionEquality().equals(other._likedUsers, _likedUsers)&&const DeepCollectionEquality().equals(other._previousSearches, _previousSearches));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalResults,const DeepCollectionEquality().hash(_likedUsers));
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalResults,const DeepCollectionEquality().hash(_likedUsers),const DeepCollectionEquality().hash(_previousSearches));
 
 @override
 String toString() {
-  return 'DashboardState.loaded(query: $query, searchResults: $searchResults, totalResults: $totalResults, likedUsers: $likedUsers)';
+  return 'DashboardState.loaded(query: $query, searchResults: $searchResults, totalResults: $totalResults, likedUsers: $likedUsers, previousSearches: $previousSearches)';
 }
 
 
@@ -275,7 +282,7 @@ abstract mixin class _$LoadedCopyWith<$Res> implements $DashboardStateCopyWith<$
   factory _$LoadedCopyWith(_Loaded value, $Res Function(_Loaded) _then) = __$LoadedCopyWithImpl;
 @useResult
 $Res call({
- String query, List<UserSearchModel> searchResults, int totalResults, List<UserSearchModel> likedUsers
+ String query, List<UserSearchModel> searchResults, int totalResults, List<UserSearchModel> likedUsers, List<String> previousSearches
 });
 
 
@@ -292,13 +299,14 @@ class __$LoadedCopyWithImpl<$Res>
 
 /// Create a copy of DashboardState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalResults = null,Object? likedUsers = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalResults = null,Object? likedUsers = null,Object? previousSearches = null,}) {
   return _then(_Loaded(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,searchResults: null == searchResults ? _self._searchResults : searchResults // ignore: cast_nullable_to_non_nullable
 as List<UserSearchModel>,totalResults: null == totalResults ? _self.totalResults : totalResults // ignore: cast_nullable_to_non_nullable
 as int,likedUsers: null == likedUsers ? _self._likedUsers : likedUsers // ignore: cast_nullable_to_non_nullable
-as List<UserSearchModel>,
+as List<UserSearchModel>,previousSearches: null == previousSearches ? _self._previousSearches : previousSearches // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -309,7 +317,7 @@ as List<UserSearchModel>,
 
 
 class _Searching implements DashboardState {
-  const _Searching({required this.query, required final  List<UserSearchModel> searchResults, required this.totalResults, required this.loadingMore, required final  List<UserSearchModel> likedUsers}): _searchResults = searchResults,_likedUsers = likedUsers;
+  const _Searching({required this.query, required final  List<UserSearchModel> searchResults, required this.totalResults, required this.loadingMore, required final  List<UserSearchModel> likedUsers, required final  List<String> previousSearches}): _searchResults = searchResults,_likedUsers = likedUsers,_previousSearches = previousSearches;
   
 
  final  String query;
@@ -329,6 +337,13 @@ class _Searching implements DashboardState {
   return EqualUnmodifiableListView(_likedUsers);
 }
 
+ final  List<String> _previousSearches;
+ List<String> get previousSearches {
+  if (_previousSearches is EqualUnmodifiableListView) return _previousSearches;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_previousSearches);
+}
+
 
 /// Create a copy of DashboardState
 /// with the given fields replaced by the non-null parameter values.
@@ -340,16 +355,16 @@ _$SearchingCopyWith<_Searching> get copyWith => __$SearchingCopyWithImpl<_Search
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalResults, totalResults) || other.totalResults == totalResults)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore)&&const DeepCollectionEquality().equals(other._likedUsers, _likedUsers));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Searching&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._searchResults, _searchResults)&&(identical(other.totalResults, totalResults) || other.totalResults == totalResults)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore)&&const DeepCollectionEquality().equals(other._likedUsers, _likedUsers)&&const DeepCollectionEquality().equals(other._previousSearches, _previousSearches));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalResults,loadingMore,const DeepCollectionEquality().hash(_likedUsers));
+int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_searchResults),totalResults,loadingMore,const DeepCollectionEquality().hash(_likedUsers),const DeepCollectionEquality().hash(_previousSearches));
 
 @override
 String toString() {
-  return 'DashboardState.searching(query: $query, searchResults: $searchResults, totalResults: $totalResults, loadingMore: $loadingMore, likedUsers: $likedUsers)';
+  return 'DashboardState.searching(query: $query, searchResults: $searchResults, totalResults: $totalResults, loadingMore: $loadingMore, likedUsers: $likedUsers, previousSearches: $previousSearches)';
 }
 
 
@@ -360,7 +375,7 @@ abstract mixin class _$SearchingCopyWith<$Res> implements $DashboardStateCopyWit
   factory _$SearchingCopyWith(_Searching value, $Res Function(_Searching) _then) = __$SearchingCopyWithImpl;
 @useResult
 $Res call({
- String query, List<UserSearchModel> searchResults, int totalResults, bool loadingMore, List<UserSearchModel> likedUsers
+ String query, List<UserSearchModel> searchResults, int totalResults, bool loadingMore, List<UserSearchModel> likedUsers, List<String> previousSearches
 });
 
 
@@ -377,14 +392,15 @@ class __$SearchingCopyWithImpl<$Res>
 
 /// Create a copy of DashboardState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalResults = null,Object? loadingMore = null,Object? likedUsers = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? query = null,Object? searchResults = null,Object? totalResults = null,Object? loadingMore = null,Object? likedUsers = null,Object? previousSearches = null,}) {
   return _then(_Searching(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,searchResults: null == searchResults ? _self._searchResults : searchResults // ignore: cast_nullable_to_non_nullable
 as List<UserSearchModel>,totalResults: null == totalResults ? _self.totalResults : totalResults // ignore: cast_nullable_to_non_nullable
 as int,loadingMore: null == loadingMore ? _self.loadingMore : loadingMore // ignore: cast_nullable_to_non_nullable
 as bool,likedUsers: null == likedUsers ? _self._likedUsers : likedUsers // ignore: cast_nullable_to_non_nullable
-as List<UserSearchModel>,
+as List<UserSearchModel>,previousSearches: null == previousSearches ? _self._previousSearches : previousSearches // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

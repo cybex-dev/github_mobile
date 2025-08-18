@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:github_mobile/features/search/presentation/cubit/search_history/search_history_cubit.dart';
 
 import 'core/const/const.dart';
 import 'features/dashboard/presentation/pages/dashboard_page.dart';
@@ -15,6 +16,9 @@ class GHApp extends StatelessWidget {
       providers: [
         BlocProvider.value(
           value: sl<LikedUsersCubit>(),
+        ),
+        BlocProvider.value(
+          value: sl<SearchHistoryCubit>(),
         ),
       ],
       child: MaterialApp(

@@ -9,6 +9,7 @@ import '../../../../injection_container.dart';
 import '../../../gh_router/gh_router.dart';
 import '../../../liked_users/presentation/cubit/liked_users_cubit.dart';
 import '../../../search/domain/entities/user_search_model/user_search_model.dart';
+import '../../../search/presentation/cubit/search_history/search_history_cubit.dart';
 import '../../../search/presentation/cubit/search_profiles/search_profiles_cubit.dart';
 import '../cubit/dashboard_cubit.dart';
 
@@ -24,12 +25,11 @@ class DashboardPage extends StatelessWidget {
           create: (context) => searchProfilesCubit,
         ),
         BlocProvider(
-          create: (context) =>
-          DashboardCubit(
+          create: (context) => DashboardCubit(
             searchProfilesCubit: searchProfilesCubit,
             likedUsersCubit: sl<LikedUsersCubit>(),
-          )
-            ..fetchData(),
+            searchHistoryCubit: sl<SearchHistoryCubit>(),
+          )..fetchData(),
         ),
       ],
       child: _Page(),
@@ -38,7 +38,6 @@ class DashboardPage extends StatelessWidget {
 }
 
 class _Page extends StatefulWidget {
-
   const _Page({super.key});
 
   @override
@@ -71,7 +70,9 @@ class _PageState extends State<_Page> {
               },
             ),
 
-            _Content(),
+            _Content(
+              controller: textEditingController,
+            ),
           ],
         ),
       ),
@@ -119,7 +120,9 @@ class _SearchField extends StatelessWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({super.key});
+  final TextEditingController controller;
+
+  const _Content({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -141,12 +144,12 @@ class _Content extends StatelessWidget {
           orElse: () => false,
         );
         final isSearching = state.maybeWhen(
-          searching: (_, __, ___, ____, _____) => true,
+          searching: (_, __, ___, ____, _____, ______) => true,
           orElse: () => false,
         );
         final results = state.maybeWhen(
-          loaded: (_, searchResults, __, ___) => searchResults,
-          searching: (_, searchResults, __, ___, ____) => searchResults,
+          loaded: (_, searchResults, __, ___, ____) => searchResults,
+          searching: (_, searchResults, __, ___, ____, _____) => searchResults,
           orElse: () => <UserSearchModel>[],
         );
         if ((loading || isSearching) && results.isEmpty) {
@@ -159,32 +162,48 @@ class _Content extends StatelessWidget {
         }
 
         final query = state.maybeWhen(
-          loaded: (query, __, ___, ____) => query,
-          searching: (query, __, ___, ____, _____) => query,
+          loaded: (query, __, ___, ____, _____) => query,
+          searching: (query, __, ___, ____, _____, ______) => query,
           orElse: () => "",
         );
         final likedUsers = state.maybeWhen(
-          loaded: (_, __, ___, likedUsers) => likedUsers,
-          searching: (_, __, ___, ____, likedUsers) => likedUsers,
+          loaded: (_, __, ___, likedUsers, ____) => likedUsers,
+          searching: (_, __, ___, ____, likedUsers, _____) => likedUsers,
           orElse: () => <UserSearchModel>[],
         );
+        final previousSearches = state.maybeWhen(
+          loaded: (_, __, ___, ____, previousSearches) => previousSearches,
+          searching: (_, __, ___, ____, _____, previousSearches) => previousSearches,
+          orElse: () => <String>[],
+        );
+
         if (query.isEmpty) {
-          if (likedUsers.isEmpty) {
+          if (likedUsers.isEmpty && previousSearches.isEmpty) {
             return StatusMessage(
               iconData: Icons.person_search,
               message: "Start typing to search for profiles...",
             );
           } else {
-            return _LikedUsers(users: likedUsers);
+            final content = <Widget>[
+              if (likedUsers.isNotEmpty) _LikedUsers(users: likedUsers),
+              if (previousSearches.isNotEmpty)
+                _PreviousSearches(
+                  previousSearches: previousSearches,
+                  controller: controller,
+                ),
+            ];
+            return Column(
+              children: content,
+            );
           }
         }
         final totalCount = state.maybeWhen(
-          loaded: (_, __, totalResults, ___) => totalResults,
-          searching: (_, __, totalResults, ___, ____) => totalResults,
+          loaded: (_, __, totalResults, ___, ____) => totalResults,
+          searching: (_, __, totalResults, ___, ____, _____) => totalResults,
           orElse: () => 0,
         );
         final loadingMore = state.maybeWhen(
-          searching: (_, __, ___, loadingMore, ____) => loadingMore,
+          searching: (_, __, ___, loadingMore, ____, _____) => loadingMore,
           orElse: () => false,
         );
 
@@ -204,11 +223,12 @@ class _Content extends StatelessWidget {
 
 class _LikedUsers extends StatelessWidget {
   final List<UserSearchModel> users;
+
   const _LikedUsers({super.key, required this.users});
 
   @override
   Widget build(BuildContext context) {
-    if(users.isEmpty) {
+    if (users.isEmpty) {
       return SizedBox.shrink();
     }
 
@@ -224,6 +244,7 @@ class _LikedUsers extends StatelessWidget {
             textAlign: TextAlign.start,
           ),
         ),
+        Divider(),
         const SizedBox(height: 8),
         ListView.builder(
           shrinkWrap: true,
@@ -235,7 +256,8 @@ class _LikedUsers extends StatelessWidget {
               username: user.username,
               avatarUrl: user.avatarUrl,
               type: user.type,
-              isLiked: true, // All users in this list are liked
+              isLiked: true,
+              // All users in this list are liked
               onTap: () {
                 GHRouter.pushAccountDetailsScreen(context, user.username);
               },
@@ -247,6 +269,64 @@ class _LikedUsers extends StatelessWidget {
   }
 }
 
+class _PreviousSearches extends StatelessWidget {
+  final TextEditingController controller;
+  final List<String> previousSearches;
+
+  const _PreviousSearches({super.key, required this.previousSearches, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    if (previousSearches.isEmpty) {
+      return SizedBox.shrink();
+    }
+
+    return Column(
+      children: [
+        SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          width: double.infinity,
+          child: Text(
+            "Previous Searches",
+            style: Theme.of(context).textTheme.bodyMedium,
+            textAlign: TextAlign.start,
+          ),
+        ),
+        Divider(),
+        const SizedBox(height: 8),
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: previousSearches.length,
+          itemBuilder: (context, index) {
+            final search = previousSearches[index];
+            return ListTile(
+              title: Text(search),
+              trailing: IconButton(
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  context.read<SearchHistoryCubit>().removeSearch(
+                    search,
+                    onFailure: (failure) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(failure.message ?? "Failed to remove search")),
+                      );
+                    },
+                  );
+                },
+              ),
+              onTap: () {
+                controller.value = TextEditingValue(text: search);
+                context.read<SearchProfilesCubit>().search(search);
+              },
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
 
 class _ResultsView extends StatelessWidget {
   final bool loadingMore;
@@ -273,10 +353,7 @@ class _ResultsView extends StatelessWidget {
         if (list.isNotEmpty)
           Text(
             "Showing ${list.length ?? 0} of ${totalCount.toString()} profiles",
-            style: Theme
-                .of(context)
-                .textTheme
-                .bodyMedium,
+            style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
         ListView.builder(
@@ -307,6 +384,7 @@ class _ResultsView extends StatelessWidget {
               isLiked: likedUsers.contains(profile.username),
               onTap: () {
                 GHRouter.pushAccountDetailsScreen(context, profile.username);
+                sl<SearchHistoryCubit>().saveSearch(profile.username);
               },
             );
           },
