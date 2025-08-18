@@ -111,6 +111,7 @@ class _SearchField extends StatelessWidget {
             child: const Icon(Icons.clear),
           ),
         ),
+        textInputAction: TextInputAction.search,
         onSubmitted: onSearch,
       ),
     );
