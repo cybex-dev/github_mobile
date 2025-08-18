@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:github_mobile/core/api/api_client.dart';
+import 'package:github_mobile/core/api/github/github_api_client.dart';
+import 'package:github_mobile/core/api/github/models/github_query_params.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../core/const/const.dart';
@@ -8,29 +11,17 @@ import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/user_search_model_response/user_search_model_response.dart';
 
 class SearchRemoteDataSource {
-  Future<GHResponse<UserSearchModelResponse>> searchProfiles(String query, {int? page, int? perPage}) async {
-    final queryParams = {
-      'q': query,
-      if (page != null) 'page': page.toString(),
-      if (perPage != null) 'per_page': perPage.toString(),
-    };
-    final request = Uri.https(githubApiBaseUrl, '/search/users', queryParams);
-    final response = await http.get(
-      request,
-      headers: <String, String>{'Accept': 'application/vnd.github+json'},
-    );
+  final GithubApiClient githubApiClient;
 
-    if (response.statusCode == 200) {
+  SearchRemoteDataSource({required this.githubApiClient});
 
-      final jsonBody = jsonDecode(response.body);
-      final userSearchModel = UserSearchModelResponse.fromJson(jsonBody);
-
-      return GHResponse.withBody(userSearchModel);
-    } else {
-      throw ServerException(
-        message: 'Could not search profiles with query: $query',
-        statusCode: response.statusCode,
-      );
+  Future<GHResponse<UserSearchModelResponse>> searchProfiles(String query, {required int page, required int perPage}) async {
+    try {
+      final params = GitHubQueryParams(query: query, page: page, perPage: perPage);
+      final response = await githubApiClient.searchUsers(params);
+      return response;
+    } catch (e) {
+      return GHResponse.withError(errMessage: 'Failed to search users: $e');
     }
   }
 }

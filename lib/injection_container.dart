@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import 'package:github_mobile/core/api/api_client.dart';
+import 'package:github_mobile/core/api/github/github_api_client.dart';
 
 import 'core/database/gh_database.dart';
 import 'features/liked_users/data/datasources/local_database_datasource.dart';
@@ -22,13 +24,19 @@ import 'features/user_profile/domain/usecases/get_user_usecase.dart';
 final sl = GetIt.instance;
 
 Future<void> init() async {
+  sl.registerSingleton<GithubApiClient>(GithubApiClient());
+
   /// MARK: Core
   /// Database
   sl.registerSingleton<GHDatabase>(GHDatabase());
 
   /// MARK: Features - Search
   /// Data Sources
-  sl.registerLazySingleton(() => SearchRemoteDataSource());
+  sl.registerLazySingleton(
+    () => SearchRemoteDataSource(
+      githubApiClient: sl<GithubApiClient>(),
+    ),
+  );
 
   /// Repositories
   sl.registerLazySingleton<SearchRepository>(() => SearchRepositoryImpl());
@@ -38,7 +46,11 @@ Future<void> init() async {
 
   /// MARK: Features - User Profile
   /// Data Sources
-  sl.registerLazySingleton(() => UserRemoteDataSource());
+  sl.registerLazySingleton(
+    () => UserRemoteDataSource(
+      githubApiClient: sl<GithubApiClient>(),
+    ),
+  );
 
   /// Repositories
   sl.registerLazySingleton<UserRepository>(() => UserRepositoryImpl());

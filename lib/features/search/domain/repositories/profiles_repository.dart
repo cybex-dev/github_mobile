@@ -4,5 +4,5 @@ import '../../../../core/domain/usecases/failures.dart';
 import '../entities/user_search_model_response/user_search_model_response.dart';
 
 abstract class SearchRepository {
-  Future<Either<Failure, UserSearchModelResponse>> searchProfiles({required String query, int? perPage, int? page});
+  Future<Either<Failure, UserSearchModelResponse>> searchProfiles({required String query, required int perPage, required int page});
 }

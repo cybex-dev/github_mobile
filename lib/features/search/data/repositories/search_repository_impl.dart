@@ -10,8 +10,8 @@ class SearchRepositoryImpl implements SearchRepository {
   @override
   Future<Either<Failure, UserSearchModelResponse>> searchProfiles({
     required String query,
-    int? perPage,
-    int? page,
+    required int perPage,
+    required int page,
   }) async {
     final datasource = sl<SearchRemoteDataSource>();
 

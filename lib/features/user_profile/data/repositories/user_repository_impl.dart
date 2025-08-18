@@ -21,7 +21,7 @@ class UserRepositoryImpl implements UserRepository {
   }
 
   @override
-  Future<Either<Failure, List<RepositoryModel>>> getRepositories(String username, {int? perPage, int? page}) async {
+  Future<Either<Failure, List<RepositoryModel>>> getRepositories(String username, {required int perPage, required int page}) async {
     final datasource = sl<UserRemoteDataSource>();
 
     try {

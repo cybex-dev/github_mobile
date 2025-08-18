@@ -9,8 +9,8 @@ import '../repositories/profiles_repository.dart';
 
 class SearchParams extends Equatable {
   final String query;
-  final int? perPage;
-  final int? page;
+  final int perPage;
+  final int page;
 
   const SearchParams({required this.query, this.perPage = 100, this.page = 1});
 
@@ -33,10 +33,10 @@ class SearchUseCase implements UseCase<UserSearchModelResponse, SearchParams> {
       return const Left(GeneralFailure(message: 'Search query is too long'));
     }
 
-    if (params.page != null && params.page! < 1) {
+    if (params.page < 1) {
       return const Left(GeneralFailure(message: 'Page number must be greater than 0'));
     }
-    if (params.perPage != null && (params.perPage! < 1 || params.perPage! > 100)) {
+    if ((params.perPage < 1 || params.perPage > 100)) {
       return const Left(GeneralFailure(message: 'Per page must be between 1 and 100'));
     }
 

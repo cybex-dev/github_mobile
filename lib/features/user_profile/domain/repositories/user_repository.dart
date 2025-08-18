@@ -6,5 +6,5 @@ import '../entities/user_account/user_account_model.dart';
 
 abstract class UserRepository {
   Future<Either<Failure, UserAccountModel>> getUser(String username);
-  Future<Either<Failure, List<RepositoryModel>>> getRepositories(String username, {int? perPage, int? page});
+  Future<Either<Failure, List<RepositoryModel>>> getRepositories(String username, {required int perPage, required int page});
 }
